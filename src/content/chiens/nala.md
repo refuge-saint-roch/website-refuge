@@ -1,20 +1,20 @@
 ---
 nom: Nala
-statut: disponible
+statut: adopté
+photo: /images/chiens/nala-1.jpg
+photos:
+  - /images/chiens/nala-2.jpg
 sexe: Femelle
 race: Staff
-naissance: "2017-04"
+naissance: 2017-04
 taille: Moyenne
-identification: "250 268 501 258 274"
+identification: 250 268 501 258 274
 sante: Identifiée, non stérilisée
 enfants: Oui
 chiens: Non
 chats: Non
 jardin: Préférable
 categorie: true
-photo: /images/chiens/nala-1.jpg
-photos:
-  - /images/chiens/nala-2.jpg
 ---
 La raison de mon abandon : le déménagement de mes maîtres.
 
