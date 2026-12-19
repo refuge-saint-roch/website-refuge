@@ -1,6 +1,6 @@
 ---
 nom: Fidj
-statut: réservé
+statut: disponible
 photo: /images/chiens/fidj-1.jpg
 photos:
   - /images/chiens/fidj-2.jpg
@@ -8,7 +8,7 @@ photos:
 sexe: Mâle
 race: Croisé malinois
 naissance: 2016-04
-taille: Grande
+taille: Moyenne / grande
 identification: 250 269 811 270 817
 sante: Vacciné, castré
 enfants: Oui
@@ -17,8 +17,8 @@ chats: Non
 jardin: Indispensable
 categorie: false
 ---
-Je suis un très gentil chien, très tonique et dynamique. Un grand jardin et de la présence me sont indispensables.
+Je suis un très gentil chien, très tonique et dynamique. Un grand jardin et de la présence me sont indispensables. Je suis un super chien qui écoute beaucoup et qui adore jouer à la balle, mon age ne veut rien dire !
 
-J'ai peur de l'orage. Je m'entends avec les chiennes de grande taille, mais je n'aime pas les chats. Avec les enfants, c'est OK à partir de 8 ans.
+J'ai peur de l'orage. Je m'entends avec les chiennes de grande taille, mais je n'aime pas les chats. Avec les enfants, c'est OK à partir de 8 ans. 
 
 Cause de mon abandon : un déménagement.
