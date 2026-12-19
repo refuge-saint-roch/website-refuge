@@ -6,6 +6,9 @@
   "assets": {
     "directory": "./dist",
     // Adresse inconnue : on affiche la page 404 du site (dist/404.html).
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Les liens du site n'ont pas de « / » final : on sert /adoption-chien directement,
+    // sans détour par /adoption-chien/.
+    "html_handling": "drop-trailing-slash"
   }
 }
