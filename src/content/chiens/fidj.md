@@ -1,21 +1,21 @@
 ---
 nom: Fidj
-statut: disponible
-sexe: Mâle
-race: Croisé malinois
-naissance: "2016-04"
-taille: Grande
-identification: "250 269 811 270 817"
-sante: Vacciné, castré
-enfants: Oui
-chiens: À tester
-chats: Non
-jardin: Indispensable
-categorie: false
+statut: réservé
 photo: /images/chiens/fidj-1.jpg
 photos:
   - /images/chiens/fidj-2.jpg
   - /images/chiens/fidj-3.jpg
+sexe: Mâle
+race: Croisé malinois
+naissance: 2016-04
+taille: Grande
+identification: 250 269 811 270 817
+sante: Vacciné, castré
+enfants: Oui
+chiens: Oui
+chats: Non
+jardin: Indispensable
+categorie: false
 ---
 Je suis un très gentil chien, très tonique et dynamique. Un grand jardin et de la présence me sont indispensables.
 
