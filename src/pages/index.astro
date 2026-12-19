@@ -129,7 +129,10 @@ const titre =
     grid-auto-rows: minmax(4.5rem, auto);
     gap: 0.6rem;
   }
-  .mosaique__case a { position: relative; display: block; height: 100%; border-radius: var(--rayon); overflow: hidden; }
+  /* La case prend la taille de la grille ; lien et photo la remplissent en position absolue.
+     (Safari calcule mal « height: 100% » dans une grille.) */
+  .mosaique__case { position: relative; }
+  .mosaique__case a { position: absolute; inset: 0; display: block; border-radius: var(--rayon); overflow: hidden; isolation: isolate; }
   .mosaique__case img { width: 100%; height: 100%; object-fit: cover; }
   .mosaique__case span {
     position: absolute;
@@ -194,7 +197,8 @@ const titre =
   .refuge { display: grid; gap: 2.5rem; }
   @media (min-width: 56rem) { .refuge { grid-template-columns: 1.1fr 1fr; align-items: start; } }
   .refuge__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-  .refuge__photos img { border-radius: var(--rayon); width: 100%; height: 100%; object-fit: cover; }
+  /* Hauteur donnée par aspect-ratio, pas par « height: 100% » : Safari l'agrandissait démesurément. */
+  .refuge__photos img { display: block; border-radius: var(--rayon); width: 100%; height: auto; object-fit: cover; }
   .refuge__photos img:first-child { grid-column: 1 / 3; aspect-ratio: 7 / 5; }
   .refuge__photos img:not(:first-child) { aspect-ratio: 1; }
 
