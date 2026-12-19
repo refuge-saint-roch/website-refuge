@@ -1,20 +1,19 @@
 ---
 nom: Madureira
-statut: disponible
+statut: adopté
+photo: /images/chiens/madureira/madureira-1.jpg
+photos:
+  - /images/chiens/madureira/madureira-2.jpg
 sexe: Femelle
 race: Croisée
-naissance: "2014-08"
+naissance: 2014-08
 taille: Grande
-identification: "934 000 011 430 009"
+identification: 934 000 011 430 009
 sante: Identifiée
 enfants: Oui
 chiens: Oui
 chats: Ne connaît pas
-jardin: ""
 categorie: false
-photo: /images/chiens/madureira/madureira-1.jpg
-photos:
-  - /images/chiens/madureira/madureira-2.jpg
 ---
 Je suis une chienne de grande taille, extrêmement douce, affectueuse et facile à vivre. Je m'entends très bien avec les adultes, les enfants et les autres chiens.
 
