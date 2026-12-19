@@ -2,7 +2,9 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // Pages CMS peut écrire un champ vide, null ou l'omettre : on ramène tout à ''.
-const texte = z.preprocess((v) => v ?? '', z.string());
+// Un numéro tapé sans espaces (ex. identification 250269811270817) arrive comme un nombre :
+// on le garde tel quel en texte au lieu de faire échouer la construction du site.
+const texte = z.preprocess((v) => (v == null ? '' : String(v)), z.string());
 
 const entente = z.enum(['Oui', 'Non', 'À tester', 'Ne connaît pas']).default('Ne connaît pas');
 
