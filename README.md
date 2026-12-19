@@ -40,7 +40,7 @@ npm run build    # génère le site dans dist/
 - [x] Créer le dépôt GitHub (refuge-saint-roch/website-refuge) et l'hébergement Cloudflare Workers avec le compte de l'association (refugesaintroch@gmail.com)
 - [x] Brancher Pages CMS (testé : modification, ajout avec photo, suppression)
 - [ ] Inviter les bénévoles dans Pages CMS
-- [ ] Faire pointer refuge-saint-roch.com vers Cloudflare (serveurs de noms dans Wix) avant le 27/12/2026, puis l'attacher au Worker
+- [x] Faire pointer refuge-saint-roch.com vers Cloudflare (serveurs de noms dans Wix), l'attacher au Worker et rediriger la racine vers www : fait le 20/12/2026
 - [ ] Annuler le forfait Wix (fin le 27/12/2026)
 - [ ] Transférer le domaine de Wix vers Cloudflare en janvier (payé chez Wix jusqu'au 16/11/2027)
 - [ ] Créer la clé Web3Forms pour le formulaire de contact
