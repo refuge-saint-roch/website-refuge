@@ -12,9 +12,9 @@ chiens: Oui
 chats: Oui
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/bloom-1.jpg
+photo: /images/chiens/bloom/bloom-1.jpg
 photos:
-  - /images/chiens/bloom-2.jpg
+  - /images/chiens/bloom/bloom-2.jpg
 ---
 Je suis une jeune bergère belge fauve, très active : un jardin m'est indispensable.
 

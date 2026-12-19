@@ -12,9 +12,9 @@ chiens: Oui
 chats: Ne connaît pas
 jardin: ""
 categorie: false
-photo: /images/chiens/madureira-1.jpg
+photo: /images/chiens/madureira/madureira-1.jpg
 photos:
-  - /images/chiens/madureira-2.jpg
+  - /images/chiens/madureira/madureira-2.jpg
 ---
 Je suis une chienne de grande taille, extrêmement douce, affectueuse et facile à vivre. Je m'entends très bien avec les adultes, les enfants et les autres chiens.
 

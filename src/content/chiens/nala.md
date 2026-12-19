@@ -1,9 +1,9 @@
 ---
 nom: Nala
 statut: adopté
-photo: /images/chiens/nala-1.jpg
+photo: /images/chiens/nala/nala-1.jpg
 photos:
-  - /images/chiens/nala-2.jpg
+  - /images/chiens/nala/nala-2.jpg
 sexe: Femelle
 race: Staff
 naissance: 2017-04

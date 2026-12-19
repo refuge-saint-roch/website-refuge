@@ -12,10 +12,10 @@ chiens: Non
 chats: Oui
 jardin: ""
 categorie: false
-photo: /images/chiens/o-charo-1.jpg
+photo: /images/chiens/o-charo/o-charo-1.jpg
 photos:
-  - /images/chiens/o-charo-2.jpg
-  - /images/chiens/o-charo-3.jpg
+  - /images/chiens/o-charo/o-charo-2.jpg
+  - /images/chiens/o-charo/o-charo-3.jpg
 ---
 Je suis un chien très gentil, et je supporte bien la solitude.
 

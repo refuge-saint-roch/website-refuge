@@ -12,9 +12,9 @@ chiens: À tester
 chats: Non
 jardin: ""
 categorie: false
-photo: /images/chiens/rumbo-1.jpg
+photo: /images/chiens/rumbo/rumbo-1.jpg
 photos:
-  - /images/chiens/rumbo-2.jpg
+  - /images/chiens/rumbo/rumbo-2.jpg
 ---
 La raison de mon abandon : mes maîtres n'avaient plus le temps de s'occuper de moi.
 

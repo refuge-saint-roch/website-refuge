@@ -12,12 +12,12 @@ chiens: Ne connaît pas
 chats: Ne connaît pas
 jardin: Préférable
 categorie: false
-photo: /images/chiens/archibald-1.jpg
+photo: /images/chiens/archibald/archibald-1.jpg
 photos:
-  - /images/chiens/archibald-2.jpg
-  - /images/chiens/archibald-3.jpg
-  - /images/chiens/archibald-4.jpg
-  - /images/chiens/archibald-5.jpg
+  - /images/chiens/archibald/archibald-2.jpg
+  - /images/chiens/archibald/archibald-3.jpg
+  - /images/chiens/archibald/archibald-4.jpg
+  - /images/chiens/archibald/archibald-5.jpg
 ---
 Je suis un gentil chiot, trouvé errant fin octobre. Je deviendrai grand plus tard !
 

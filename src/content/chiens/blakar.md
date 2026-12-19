@@ -12,9 +12,9 @@ chiens: À tester
 chats: À tester
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/blakar-1.jpg
+photo: /images/chiens/blakar/blakar-1.jpg
 photos:
-  - /images/chiens/blakar-2.jpg
+  - /images/chiens/blakar/blakar-2.jpg
 ---
 Je suis joueur, dynamique et affectueux. Un jardin serait indispensable.
 

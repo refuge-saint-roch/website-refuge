@@ -12,10 +12,10 @@ chiens: À tester
 chats: Oui
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/aron-1.jpg
+photo: /images/chiens/aron/aron-1.jpg
 photos:
-  - /images/chiens/aron-2.jpg
-  - /images/chiens/aron-3.jpg
+  - /images/chiens/aron/aron-2.jpg
+  - /images/chiens/aron/aron-3.jpg
 ---
 Cause de mon abandon : le manque de temps.
 

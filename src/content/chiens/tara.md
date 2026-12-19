@@ -12,12 +12,12 @@ chiens: Oui
 chats: Ne connaît pas
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/tara-1.jpg
+photo: /images/chiens/tara/tara-1.jpg
 photos:
-  - /images/chiens/tara-2.jpg
-  - /images/chiens/tara-3.jpg
-  - /images/chiens/tara-4.jpg
-  - /images/chiens/tara-5.jpg
+  - /images/chiens/tara/tara-2.jpg
+  - /images/chiens/tara/tara-3.jpg
+  - /images/chiens/tara/tara-4.jpg
+  - /images/chiens/tara/tara-5.jpg
 ---
 J'ai été abandonnée, accrochée au grillage du refuge.
 

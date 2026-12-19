@@ -1,10 +1,10 @@
 ---
 nom: Fidj
 statut: disponible
-photo: /images/chiens/fidj-1.jpg
+photo: /images/chiens/fidj/fidj-1.jpg
 photos:
-  - /images/chiens/fidj-2.jpg
-  - /images/chiens/fidj-3.jpg
+  - /images/chiens/fidj/fidj-2.jpg
+  - /images/chiens/fidj/fidj-3.jpg
 sexe: Mâle
 race: Croisé malinois
 naissance: 2016-04

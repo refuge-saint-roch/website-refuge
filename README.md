@@ -6,7 +6,7 @@ Site statique (Astro) avec une interface d'édition pour les bénévoles (Pages 
 
 Tout le contenu se modifie depuis l'interface d'édition, sans toucher au code :
 
-- **Chiens à l'adoption** : un formulaire par chien. Le site génère tout seul la vignette, la fiche détaillée et le lien de parrainage. L'âge est calculé à partir de la date de naissance. Passer un chien en « adopté » le retire de la liste (sa fiche reste en ligne et annonce qu'il a trouvé une famille). Les photos sont redimensionnées et compressées automatiquement par le site. Préférer « adopté » à la suppression : supprimer une fiche dans Pages CMS laisse ses photos dans le dépôt (à retirer dans « Photos »).
+- **Chiens à l'adoption** : un formulaire par chien. Le site génère tout seul la vignette, la fiche détaillée et le lien de parrainage. L'âge est calculé à partir de la date de naissance. Passer un chien en « adopté » le retire de la liste (sa fiche reste en ligne et annonce qu'il a trouvé une famille). Les photos sont redimensionnées et compressées automatiquement par le site. Après chaque enregistrement, les photos d'un chien sont rangées toutes seules dans son dossier (« Photos » > chiens > nom du chien), en une minute environ. Préférer « adopté » à la suppression : supprimer une fiche dans Pages CMS laisse son dossier de photos (à supprimer dans « Photos »).
 - **Textes** : accueil, adoption, étapes de l'adoption, bénévolat (au refuge et familles d'accueil, sur la même page), dons. Ces pages se modifient mais ne se suppriment pas.
 - **Informations du refuge** : téléphone (au format 06 12 34 56 78), e-mail, adresse, lien HelloAsso, IBAN. Un lien HelloAsso ou un IBAN vide masque simplement le bloc correspondant sur le site.
 
@@ -25,7 +25,7 @@ npm run build    # génère le site dans dist/
 - Configuration de l'interface d'édition : `.pages.yml`
 - Formulaire de contact : Web3Forms (clé dans `src/data/infos.json`, champ `cle_formulaire`)
 - Redirections des anciennes adresses Wix : `public/_redirects` ; page d'erreur : `src/pages/404.astro`
-- Images : `src/images/` (chiens dans `chiens/`, photos du refuge dans `refuge/`), optimisées au build par `astro:assets` via `src/components/Photo.astro`. Le contenu garde des chemins `/images/...` (format écrit par Pages CMS), retrouvés par `src/lib/images.ts`
+- Images : `src/images/` (chiens dans `chiens/<fiche>/`, rangées par `scripts/ranger-photos.mjs` via le workflow `ranger-photos.yml` après chaque modification d'une fiche ; photos du refuge dans `refuge/`), optimisées au build par `astro:assets` via `src/components/Photo.astro`. Le contenu garde des chemins `/images/...` (format écrit par Pages CMS), retrouvés par `src/lib/images.ts`
 - Dates « mis à jour le » (pied de page, liste des chiens, chaque fiche) : lues dans l'historique git au build (`src/lib/miseAJour.ts`). Hébergement Cloudflare Workers (`wrangler.jsonc`, sert le dossier `dist/`) : build `npm run build`, déploiement `npx wrangler deploy` (le script `prebuild` récupère l'historique complet si le clone est partiel). Sans commit, rien ne s'affiche.
 - Reconstruction automatique chaque lundi (âges, badge « Plus de 7 ans ») : `.github/workflows/reconstruction-hebdo.yml`, qui appelle un deploy hook Cloudflare
 

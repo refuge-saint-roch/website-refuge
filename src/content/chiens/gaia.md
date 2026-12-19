@@ -1,9 +1,9 @@
 ---
 nom: Gaia
 statut: adopté
-photo: /images/chiens/gaia-1.jpg
+photo: /images/chiens/gaia/gaia-1.jpg
 photos:
-  - /images/chiens/gaia-2.jpg
+  - /images/chiens/gaia/gaia-2.jpg
 sexe: Femelle
 race: Type mâtin espagnol
 naissance: 2015-04

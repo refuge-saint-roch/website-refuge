@@ -12,11 +12,11 @@ chiens: Oui
 chats: Ne connaît pas
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/fidji-1.jpg
+photo: /images/chiens/fidji/fidji-1.jpg
 photos:
-  - /images/chiens/fidji-2.jpg
-  - /images/chiens/fidji-3.jpg
-  - /images/chiens/fidji-4.jpg
+  - /images/chiens/fidji/fidji-2.jpg
+  - /images/chiens/fidji/fidji-3.jpg
+  - /images/chiens/fidji/fidji-4.jpg
 ---
 La cause de mon abandon : mes maîtres n'avaient plus le temps de s'occuper de moi.
 

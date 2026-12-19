@@ -1,11 +1,11 @@
 ---
 nom: Alisia
 statut: disponible
-photo: /images/chiens/alisia-1.jpg
+photo: /images/chiens/alisia/alisia-1.jpg
 photos:
-  - /images/chiens/alisia-2.jpg
-  - /images/chiens/alisia-3.jpg
-  - /images/chiens/alisia-4.jpg
+  - /images/chiens/alisia/alisia-2.jpg
+  - /images/chiens/alisia/alisia-3.jpg
+  - /images/chiens/alisia/alisia-4.jpg
 sexe: Femelle
 race: Rottweiler
 naissance: 2025-05

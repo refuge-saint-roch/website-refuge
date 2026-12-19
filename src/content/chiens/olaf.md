@@ -12,7 +12,7 @@ chiens: À tester
 chats: Ne connaît pas
 jardin: Indispensable
 categorie: false
-photo: /images/chiens/olaf-1.jpg
+photo: /images/chiens/olaf/olaf-1.jpg
 photos: []
 ---
 La cause de mon abandon : mes maîtres ne peuvent plus me garder.

@@ -12,12 +12,12 @@ chiens: Oui
 chats: Ne connaît pas
 jardin: Préférable
 categorie: false
-photo: /images/chiens/origan-1.jpg
+photo: /images/chiens/origan/origan-1.jpg
 photos:
-  - /images/chiens/origan-2.jpg
-  - /images/chiens/origan-3.jpg
-  - /images/chiens/origan-4.jpg
-  - /images/chiens/origan-5.jpg
+  - /images/chiens/origan/origan-2.jpg
+  - /images/chiens/origan/origan-3.jpg
+  - /images/chiens/origan/origan-4.jpg
+  - /images/chiens/origan/origan-5.jpg
 ---
 Ma maman humaine étant décédée, je me suis retrouvé orphelin, et le refuge Saint-Roch m'a accueilli.
 

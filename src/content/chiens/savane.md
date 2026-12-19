@@ -12,7 +12,7 @@ chiens: À tester
 chats: À tester
 jardin: ""
 categorie: false
-photo: /images/chiens/savane-1.jpg
+photo: /images/chiens/savane/savane-1.jpg
 photos: []
 ---
 La cause de mon abandon : je n'arrive pas à vivre en appartement.

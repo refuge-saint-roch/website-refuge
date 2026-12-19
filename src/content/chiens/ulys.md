@@ -12,10 +12,10 @@ chiens: Oui
 chats: Ne connaît pas
 jardin: ""
 categorie: false
-photo: /images/chiens/ulys-1.jpg
+photo: /images/chiens/ulys/ulys-1.jpg
 photos:
-  - /images/chiens/ulys-2.jpg
-  - /images/chiens/ulys-3.jpg
+  - /images/chiens/ulys/ulys-2.jpg
+  - /images/chiens/ulys/ulys-3.jpg
 ---
 Je suis un petit pinscher noir et feu de 4 kg. Je suis calme et gentil, un bon petit « pépère ».
 
