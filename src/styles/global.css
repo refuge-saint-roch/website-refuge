@@ -58,7 +58,7 @@ h3 { font-size: 1.35rem; }
 p { margin: 0 0 1em; }
 
 a { color: var(--pin-clair); text-underline-offset: 3px; }
-a:hover { color: var(--pin); }
+@media (hover: hover) { a:hover { color: var(--pin); } }
 
 :focus-visible {
   outline: 3px solid var(--pin);
@@ -107,11 +107,14 @@ a:hover { color: var(--pin); }
   color: var(--papier);
   line-height: 1.2;
 }
-.bouton:hover { background: var(--pin-clair); border-color: var(--pin-clair); color: var(--papier); }
 .bouton--balle { background: var(--balle); border-color: var(--balle); color: var(--pin); }
-.bouton--balle:hover { background: #e4ec5a; border-color: #e4ec5a; color: var(--pin); }
 .bouton--contour { background: transparent; color: var(--pin); }
-.bouton--contour:hover { background: var(--pin); color: var(--papier); }
+/* Effets de survol réservés à la souris : sur iPhone, ils se déclenchent au toucher et restent collés. */
+@media (hover: hover) {
+  .bouton:hover { background: var(--pin-clair); border-color: var(--pin-clair); color: var(--papier); }
+  .bouton--balle:hover { background: #e4ec5a; border-color: #e4ec5a; color: var(--pin); }
+  .bouton--contour:hover { background: var(--pin); color: var(--papier); }
+}
 .boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .chapo { font-size: 1.2rem; color: var(--gris); max-width: var(--texte); }

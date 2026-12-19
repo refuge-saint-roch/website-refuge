@@ -168,9 +168,10 @@ const titre =
     border: 2px solid var(--sauge);
     border-radius: var(--rayon);
     overflow: hidden;
+    isolation: isolate;
   }
   .aide__image { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.4s ease; }
-  .aide:hover .aide__image { transform: scale(1.03); }
+  @media (hover: hover) { .aide:hover .aide__image { transform: scale(1.03); } }
   /* Sur téléphone, photos plus basses pour ne pas empiler trois grands blocs. */
   @media (max-width: 47.99rem) { .aide__image { aspect-ratio: 2 / 1; } }
   .aide__texte { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.4rem 1.4rem; }

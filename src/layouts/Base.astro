@@ -32,6 +32,8 @@ const titreComplet = chemin === '/' ? 'Refuge Saint-Roch, refuge pour chiens dan
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Safari (iPhone) transforme sinon numéros, adresses et dates en liens bleus. Les vrais liens téléphone sont déjà écrits. -->
+    <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />

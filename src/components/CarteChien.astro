@@ -26,11 +26,14 @@ const senior = estSenior(chien);
     position: relative;
     border-radius: var(--rayon);
     overflow: hidden;
+    /* Safari : garde les coins arrondis pendant le zoom de la photo. */
+    isolation: isolate;
     background: var(--sauge);
     aspect-ratio: 1;
   }
   .carte__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .carte__lien:hover img { transform: scale(1.04); }
+  /* Zoom au survol seulement avec une souris : sur téléphone, il se déclenche au toucher et reste figé. */
+  @media (hover: hover) { .carte__lien:hover img { transform: scale(1.04); } }
 
   .bandeau {
     position: absolute;
