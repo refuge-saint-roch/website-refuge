@@ -34,9 +34,13 @@ npm run build    # génère le site dans dist/
 - [x] Design du POC : version « Forêt » (pages actuelles du site), à améliorer ensuite
 - [ ] Supprimer `src/pages/propositions/` avant la mise en ligne (la piste « Tableau du refuge » y reste en attendant)
 - [x] Rapatrier les photos depuis Wix dans `src/images`
-- [ ] Créer un deploy hook Cloudflare et l'enregistrer dans les secrets GitHub (`CLOUDFLARE_DEPLOY_HOOK`)
+- [x] Créer un deploy hook Cloudflare et l'enregistrer dans les secrets GitHub (`CLOUDFLARE_DEPLOY_HOOK`) : testé le 19/12/2026
 - [ ] Créer le formulaire HelloAsso et renseigner son lien
 - [ ] Renseigner l'IBAN pour les virements
-- [ ] Créer le dépôt GitHub et l'hébergement avec le compte de l'association (refugesaintroch@gmail.com)
-- [ ] Brancher Pages CMS et inviter les bénévoles
-- [ ] Transférer le domaine hors de Wix, puis résilier l'abonnement avant son renouvellement
+- [x] Créer le dépôt GitHub (refuge-saint-roch/website-refuge) et l'hébergement Cloudflare Workers avec le compte de l'association (refugesaintroch@gmail.com)
+- [x] Brancher Pages CMS (testé : modification, ajout avec photo, suppression)
+- [ ] Inviter les bénévoles dans Pages CMS
+- [ ] Faire pointer refuge-saint-roch.com vers Cloudflare (serveurs de noms dans Wix) avant le 27/12/2026, puis l'attacher au Worker
+- [ ] Annuler le forfait Wix (fin le 27/12/2026)
+- [ ] Transférer le domaine de Wix vers Cloudflare en janvier (payé chez Wix jusqu'au 16/11/2027)
+- [ ] Créer la clé Web3Forms pour le formulaire de contact
