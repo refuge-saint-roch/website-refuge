@@ -3,6 +3,10 @@
 {
   "name": "website-refuge",
   "compatibility_date": "2026-12-01",
+  // Le site n'est servi que sur www.refuge-saint-roch.com : pas d'adresse
+  // website-refuge.….workers.dev, ni d'adresses d'aperçu par version.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     // Adresse inconnue : on affiche la page 404 du site (dist/404.html).
