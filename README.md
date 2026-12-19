@@ -26,7 +26,7 @@ npm run build    # génère le site dans dist/
 - Formulaire de contact : Web3Forms (clé dans `src/data/infos.json`, champ `cle_formulaire`)
 - Redirections des anciennes adresses Wix : `public/_redirects` ; page d'erreur : `src/pages/404.astro`
 - Images : `src/images/` (chiens dans `chiens/`, photos du refuge dans `refuge/`), optimisées au build par `astro:assets` via `src/components/Photo.astro`. Le contenu garde des chemins `/images/...` (format écrit par Pages CMS), retrouvés par `src/lib/images.ts`
-- Dates « mis à jour le » (pied de page, liste des chiens, chaque fiche) : lues dans l'historique git au build (`src/lib/miseAJour.ts`). Commande de build Cloudflare : `npm run build` (le script `prebuild` récupère l'historique complet si le clone est partiel). Sans commit, rien ne s'affiche.
+- Dates « mis à jour le » (pied de page, liste des chiens, chaque fiche) : lues dans l'historique git au build (`src/lib/miseAJour.ts`). Hébergement Cloudflare Workers (`wrangler.jsonc`, sert le dossier `dist/`) : build `npm run build`, déploiement `npx wrangler deploy` (le script `prebuild` récupère l'historique complet si le clone est partiel). Sans commit, rien ne s'affiche.
 - Reconstruction automatique chaque lundi (âges, badge « Plus de 7 ans ») : `.github/workflows/reconstruction-hebdo.yml`, qui appelle un deploy hook Cloudflare
 
 ## Reste à faire avant la mise en ligne

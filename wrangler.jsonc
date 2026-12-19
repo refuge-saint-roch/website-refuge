@@ -1,0 +1,11 @@
+// Hébergement sur Cloudflare Workers : le site est entièrement statique,
+// Cloudflare sert simplement le dossier dist/ produit par `npm run build`.
+{
+  "name": "website-refuge",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Adresse inconnue : on affiche la page 404 du site (dist/404.html).
+    "not_found_handling": "404-page"
+  }
+}

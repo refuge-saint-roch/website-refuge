@@ -2,7 +2,7 @@
 # les âges des chiens et le badge « Plus de 7 ans »
 # sont calculés au moment de la construction.
 #
-# À configurer une fois : dans Cloudflare Pages > Settings > Builds > Deploy hooks,
+# À configurer une fois : dans Cloudflare, Workers & Pages > website-refuge > Settings > Build > Deploy hooks,
 # créer un hook, puis le coller dans GitHub > Settings > Secrets and variables >
 # Actions, sous le nom CLOUDFLARE_DEPLOY_HOOK.
 name: Reconstruction hebdomadaire
@@ -16,7 +16,7 @@ jobs:
   reconstruire:
     runs-on: ubuntu-latest
     steps:
-      - name: Déclencher la construction sur Cloudflare Pages
+      - name: Déclencher la construction sur Cloudflare
         env:
           HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
