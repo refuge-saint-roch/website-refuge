@@ -6,7 +6,7 @@ Site statique (Astro) avec une interface d'édition pour les bénévoles (Pages 
 
 Tout le contenu se modifie depuis l'interface d'édition, sans toucher au code :
 
-- **Chiens à l'adoption** : un formulaire par chien. Le site génère tout seul la vignette, la fiche détaillée et le lien de parrainage. L'âge est calculé à partir de la date de naissance. Passer un chien en « adopté » le retire de la liste (sa fiche reste en ligne et annonce qu'il a trouvé une famille). Les photos sont redimensionnées et compressées automatiquement par le site.
+- **Chiens à l'adoption** : un formulaire par chien. Le site génère tout seul la vignette, la fiche détaillée et le lien de parrainage. L'âge est calculé à partir de la date de naissance. Passer un chien en « adopté » le retire de la liste (sa fiche reste en ligne et annonce qu'il a trouvé une famille). Les photos sont redimensionnées et compressées automatiquement par le site. Préférer « adopté » à la suppression : supprimer une fiche dans Pages CMS laisse ses photos dans le dépôt (à retirer dans « Photos »).
 - **Textes** : accueil, adoption, étapes de l'adoption, bénévolat (au refuge et familles d'accueil, sur la même page), dons. Ces pages se modifient mais ne se suppriment pas.
 - **Informations du refuge** : téléphone (au format 06 12 34 56 78), e-mail, adresse, lien HelloAsso, IBAN. Un lien HelloAsso ou un IBAN vide masque simplement le bloc correspondant sur le site.
 
