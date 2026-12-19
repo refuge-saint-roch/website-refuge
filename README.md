@@ -1,0 +1,42 @@
+# Site du refuge Saint-Roch
+
+Site statique (Astro) avec une interface d'édition pour les bénévoles (Pages CMS).
+
+## Pour les bénévoles
+
+Tout le contenu se modifie depuis l'interface d'édition, sans toucher au code :
+
+- **Chiens à l'adoption** : un formulaire par chien. Le site génère tout seul la vignette, la fiche détaillée et le lien de parrainage. L'âge est calculé à partir de la date de naissance. Passer un chien en « adopté » le retire de la liste (sa fiche reste en ligne et annonce qu'il a trouvé une famille). Les photos sont redimensionnées et compressées automatiquement par le site.
+- **Textes** : accueil, adoption, étapes de l'adoption, bénévolat (au refuge et familles d'accueil, sur la même page), dons. Ces pages se modifient mais ne se suppriment pas.
+- **Informations du refuge** : téléphone (au format 06 12 34 56 78), e-mail, adresse, lien HelloAsso, IBAN. Un lien HelloAsso ou un IBAN vide masque simplement le bloc correspondant sur le site.
+
+Chaque enregistrement met le site à jour en ligne en une à deux minutes.
+
+## Pour un développeur
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # génère le site dans dist/
+```
+
+- Contenu : `src/content/` (chiens, pages) et `src/data/infos.json`
+- Schéma des données : `src/content.config.ts`
+- Configuration de l'interface d'édition : `.pages.yml`
+- Formulaire de contact : Web3Forms (clé dans `src/data/infos.json`, champ `cle_formulaire`)
+- Redirections des anciennes adresses Wix : `public/_redirects` ; page d'erreur : `src/pages/404.astro`
+- Images : `src/images/` (chiens dans `chiens/`, photos du refuge dans `refuge/`), optimisées au build par `astro:assets` via `src/components/Photo.astro`. Le contenu garde des chemins `/images/...` (format écrit par Pages CMS), retrouvés par `src/lib/images.ts`
+- Dates « mis à jour le » (pied de page, liste des chiens, chaque fiche) : lues dans l'historique git au build (`src/lib/miseAJour.ts`). Commande de build Cloudflare : `npm run build` (le script `prebuild` récupère l'historique complet si le clone est partiel). Sans commit, rien ne s'affiche.
+- Reconstruction automatique chaque lundi (âges, badge « Plus de 7 ans ») : `.github/workflows/reconstruction-hebdo.yml`, qui appelle un deploy hook Cloudflare
+
+## Reste à faire avant la mise en ligne
+
+- [x] Design du POC : version « Forêt » (pages actuelles du site), à améliorer ensuite
+- [ ] Supprimer `src/pages/propositions/` avant la mise en ligne (la piste « Tableau du refuge » y reste en attendant)
+- [x] Rapatrier les photos depuis Wix dans `src/images`
+- [ ] Créer un deploy hook Cloudflare et l'enregistrer dans les secrets GitHub (`CLOUDFLARE_DEPLOY_HOOK`)
+- [ ] Créer le formulaire HelloAsso et renseigner son lien
+- [ ] Renseigner l'IBAN pour les virements
+- [ ] Créer le dépôt GitHub et l'hébergement avec le compte de l'association (refugesaintroch@gmail.com)
+- [ ] Brancher Pages CMS et inviter les bénévoles
+- [ ] Transférer le domaine hors de Wix, puis résilier l'abonnement avant son renouvellement

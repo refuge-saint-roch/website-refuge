@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { infos } from '../lib/infos';
+import { telLien } from '../lib/chiens';
+const page = await getEntry('pages', 'deroulement');
+const { Content } = await render(page!);
+const etapes = page!.data.etapes ?? [];
+---
+<Base titre={page!.data.titre} description="Les étapes pour adopter un chien au refuge Saint-Roch (Essonne, 91) : rendez-vous, pré-adoption d'un mois, adoption définitive.">
+  <section class="section">
+    <div class="conteneur prose">
+      <h1>{page!.data.titre}</h1>
+      <ol class="etapes">
+        {etapes.map((e) => <li>{e}</li>)}
+      </ol>
+      <Content />
+      <div class="boutons">
+        <a class="bouton bouton--balle" href={telLien(infos.telephone)}>Prendre rendez-vous : <span class="tel-num">{infos.telephone}</span></a>
+        <a class="bouton bouton--contour" href="/adoption-chien">Voir les chiens</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .etapes { list-style: none; counter-reset: etape; padding: 0; margin: 2rem 0; }
+  .etapes li {
+    counter-increment: etape;
+    position: relative;
+    padding: 0 0 1.75rem 4rem;
+    font-size: 1.12rem;
+  }
+  .etapes li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 0;
+    top: -0.2rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--pin);
+    color: var(--balle);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    display: grid;
+    place-items: center;
+  }
+  .etapes li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 2.6rem;
+    bottom: 0.2rem;
+    width: 2px;
+    background: var(--sauge);
+  }
+  .boutons { margin-top: 2rem; }
+</style>

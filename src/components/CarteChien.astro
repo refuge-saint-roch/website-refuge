@@ -1,0 +1,65 @@
+---
+import { estSenior, type Chien, minuscule } from '../lib/chiens';
+import Photo from './Photo.astro';
+
+interface Props { chien: Chien }
+const { chien } = Astro.props;
+const d = chien.data;
+const senior = estSenior(chien);
+---
+<article class="carte" data-sexe={d.sexe} data-senior={senior ? 'oui' : 'non'} data-enfants={d.enfants}>
+  <a class="carte__lien" href={`/chiens/${chien.id}`}>
+    <div class="carte__photo">
+      <Photo src={d.photo} alt={`${d.nom}, ${d.race}`} width={320} widths={[320, 480, 640]} sizes="(max-width: 36rem) 46vw, (max-width: 72rem) 30vw, 290px" />
+      {d.statut === 'réservé' && <span class="bandeau">Réservé</span>}
+    </div>
+    <h3 class="carte__nom">{d.nom}</h3>
+  </a>
+  <p class="carte__infos">{d.sexe === 'Femelle' ? 'Femelle' : 'Mâle'}, {minuscule(d.race)}{d.taille && `, taille ${d.taille.toLowerCase()}`}</p>
+  {senior && <p class="carte__senior">Plus de 7 ans : participation libre</p>}
+</article>
+
+<style>
+  .carte { position: relative; }
+  .carte__lien { text-decoration: none; color: inherit; display: block; }
+  .carte__photo {
+    position: relative;
+    border-radius: var(--rayon);
+    overflow: hidden;
+    background: var(--sauge);
+    aspect-ratio: 1;
+  }
+  .carte__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .carte__lien:hover img { transform: scale(1.04); }
+
+  .bandeau {
+    position: absolute;
+    left: 0;
+    bottom: 1rem;
+    background: var(--pin);
+    color: var(--papier);
+    font-weight: 700;
+    padding: 0.3rem 0.9rem 0.3rem 0.75rem;
+    border-radius: 0 999px 999px 0;
+  }
+  .carte__nom {
+    font-size: 1.9rem;
+    margin: 0.7rem 0 0.15rem;
+  }
+  .carte__lien:hover .carte__nom { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .carte__infos { color: var(--gris); margin: 0; font-size: 0.98rem; }
+  .carte__senior {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--pin-clair);
+  }
+
+  /* Cartes plus petites quand la liste passe sur deux colonnes (téléphone). */
+  @media (max-width: 36rem) {
+    .bandeau { font-size: 0.82rem; bottom: 0.6rem; padding: 0.2rem 0.7rem 0.2rem 0.55rem; }
+    .carte__nom { font-size: 1.35rem; margin-top: 0.5rem; }
+    .carte__infos { font-size: 0.86rem; line-height: 1.45; }
+    .carte__senior { font-size: 0.8rem; line-height: 1.35; }
+  }
+</style>

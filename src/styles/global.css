@@ -1,0 +1,122 @@
+/* Palette : la forêt de Saulx-les-Chartreux et la balle de tennis. */
+:root {
+  --pin: #1e3b2c;
+  --pin-clair: #2f5a43;
+  --balle: #d7e03c;
+  --papier: #f4f6f1;
+  --sauge: #dfe7d9;
+  --encre: #19251e;
+  --gris: #55655b;
+  --blanc: #ffffff;
+  --alerte: #a8432a;
+
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --page: 72rem;
+  --texte: 38rem;
+  --rayon: 14px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Sur les pages courtes, le contenu s'étire pour que le pied de page touche le bas de l'écran. */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1 0 auto; }
+
+img { max-width: 100%; height: auto; display: block; object-position: 50% 30%; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--pin);
+}
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.35rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--pin-clair); text-underline-offset: 3px; }
+a:hover { color: var(--pin); }
+
+:focus-visible {
+  outline: 3px solid var(--pin);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Sur les fonds verts, le contour vert serait invisible : on passe au jaune. */
+.entete :focus-visible,
+.pied :focus-visible,
+.section--pin :focus-visible,
+.barre-appel :focus-visible { outline-color: var(--balle); }
+
+/* Un numéro de téléphone ne se coupe jamais en fin de ligne. */
+.tel-num { white-space: nowrap; }
+
+.conteneur {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.prose { max-width: var(--texte); }
+.prose ul { padding-left: 1.2em; margin: 0 0 1em; }
+
+.section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.section--sauge { background: var(--sauge); }
+.section--pin { background: var(--pin); color: var(--papier); }
+.section--pin h2,
+.section--pin h3 { color: var(--papier); }
+.section--pin a { color: var(--balle); }
+
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.35em;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--pin);
+  background: var(--pin);
+  color: var(--papier);
+  line-height: 1.2;
+}
+.bouton:hover { background: var(--pin-clair); border-color: var(--pin-clair); color: var(--papier); }
+.bouton--balle { background: var(--balle); border-color: var(--balle); color: var(--pin); }
+.bouton--balle:hover { background: #e4ec5a; border-color: #e4ec5a; color: var(--pin); }
+.bouton--contour { background: transparent; color: var(--pin); }
+.bouton--contour:hover { background: var(--pin); color: var(--papier); }
+.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.chapo { font-size: 1.2rem; color: var(--gris); max-width: var(--texte); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

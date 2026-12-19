@@ -1,0 +1,36 @@
+---
+// Affiche une photo du site en version optimisée (WebP, plusieurs tailles).
+// Le recadrage reste fait en CSS (object-fit), centré un peu vers le haut
+// pour garder la tête des chiens.
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { trouverImage } from '../lib/images';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'loading'> {
+  src: string;
+  alt: string;
+  /** Largeur de référence en pixels. */
+  width: number;
+  /** Largeurs générées pour le srcset (par défaut : width et 2 × width). */
+  widths?: number[];
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+// Le reste des attributs (class, id, data-astro-cid-* des styles du parent…) va sur l'<img>.
+const { src, alt, width, widths, sizes, loading = 'lazy', ...attributs } = Astro.props;
+const image = trouverImage(src);
+const largeurs = (widths ?? [width, width * 2]).filter((w) => !image || w <= image.width);
+---
+{image ? (
+  <Image
+    src={image}
+    alt={alt}
+    width={Math.min(width, image.width)}
+    widths={largeurs.length ? largeurs : undefined}
+    sizes={largeurs.length ? (sizes ?? `${width}px`) : undefined}
+    loading={loading}
+    {...attributs}
+  />
+) : (
+  <img src={src} alt={alt} width={width} height={width} loading={loading} {...attributs} />
+)}

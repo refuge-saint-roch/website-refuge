@@ -1,0 +1,14 @@
+{
+  "name": "refuge-saint-roch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "git fetch --unshallow --quiet 2>/dev/null || true",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

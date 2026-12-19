@@ -1,0 +1,27 @@
+# Reconstruit le site chaque lundi matin, même si personne ne l'a modifié :
+# les âges des chiens et le badge « Plus de 7 ans »
+# sont calculés au moment de la construction.
+#
+# À configurer une fois : dans Cloudflare Pages > Settings > Builds > Deploy hooks,
+# créer un hook, puis le coller dans GitHub > Settings > Secrets and variables >
+# Actions, sous le nom CLOUDFLARE_DEPLOY_HOOK.
+name: Reconstruction hebdomadaire
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+jobs:
+  reconstruire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher la construction sur Cloudflare Pages
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Secret CLOUDFLARE_DEPLOY_HOOK absent : rien à faire."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

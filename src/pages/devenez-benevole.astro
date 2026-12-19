@@ -1,0 +1,69 @@
+---
+// Bénévolat au refuge et familles d'accueil, présentés côte à côte.
+// Les deux textes se modifient dans Pages CMS (« Textes des pages »).
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { getEntry, render } from 'astro:content';
+import { infos } from '../lib/infos';
+import { telLien } from '../lib/chiens';
+
+const refuge = await getEntry('pages', 'benevole');
+const accueil = await getEntry('pages', 'famille-accueil');
+const { Content: TexteRefuge } = await render(refuge!);
+const { Content: TexteAccueil } = await render(accueil!);
+---
+<Base titre="Devenir bénévole" description="Bénévole au refuge pour chiens Saint-Roch (Saulx-les-Chartreux, 91) : promenades, soins, entretien, ou famille d'accueil en Essonne, Yvelines, Eure-et-Loir et Eure.">
+  <section class="section">
+    <div class="conteneur">
+      <h1>Devenir bénévole</h1>
+
+      <div class="colonnes">
+        <article class="colonne" id="au-refuge">
+          <Photo class="colonne__image" src="/images/refuge/benevole.jpg" alt="Des bénévoles en promenade avec des chiens du refuge" width={560} widths={[400, 560, 900]} sizes="(max-width: 56rem) 100vw, 560px" />
+          <h2>{refuge!.data.titre}</h2>
+          <TexteRefuge />
+        </article>
+
+        <article class="colonne" id="famille-accueil">
+          <Photo class="colonne__image" src="/images/refuge/famille-accueil.jpg" alt="Un couple assis par terre dans son salon, avec un chien noir" width={560} widths={[400, 560, 900]} sizes="(max-width: 56rem) 100vw, 560px" />
+          <h2>{accueil!.data.titre}</h2>
+          <TexteAccueil />
+        </article>
+      </div>
+
+      <div class="rejoindre">
+        <h2>Envie de nous rejoindre ?</h2>
+        <p>Écrivez-nous ou appelez le refuge : nous vous expliquerons comment ça se passe, sans engagement.</p>
+        <div class="boutons">
+          <a class="bouton" href="/nous-contacter">Nous écrire</a>
+          <a class="bouton bouton--contour" href={telLien(infos.telephone)}>Appeler le <span class="tel-num">{infos.telephone}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .colonnes { display: grid; gap: 3rem; margin-top: 1.5rem; }
+  @media (min-width: 56rem) { .colonnes { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+
+  /* Les ancres (lien de l'accueil, ancienne adresse) arrivent sous l'en-tête collant. */
+  .colonne { scroll-margin-top: 5rem; }
+  .colonne__image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--rayon);
+    margin-bottom: 1.5rem;
+  }
+  .colonne h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+
+  .rejoindre {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--sauge);
+    border-radius: var(--rayon);
+  }
+  .rejoindre p { max-width: var(--texte); }
+  .rejoindre .boutons { margin-top: 1.25rem; }
+</style>

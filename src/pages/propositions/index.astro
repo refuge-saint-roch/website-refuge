@@ -1,0 +1,81 @@
+---
+// Page de comparaison des 3 directions de design. À supprimer avant la mise en ligne.
+const propositions = [
+  {
+    lettre: 'A',
+    nom: 'Forêt',
+    lien: '/',
+    resume: "Calme et rassurant. Le vert sapin rappelle la forêt où les chiens sont promenés, le jaune la balle de tennis. Sur chaque photo, l'âge du chien est affiché sur une médaille de collier.",
+    pour: 'Le plus sobre et le plus lisible, adapté à tous les âges. Déjà décliné sur toutes les pages du site.',
+    couleurs: ['#1e3b2c', '#d7e03c', '#f4f6f1', '#dfe7d9'],
+    police: "'Young Serif', serif",
+    echantillon: 'Treize chiens attendent une famille.',
+  },
+  {
+    lettre: 'B',
+    nom: 'Tableau du refuge',
+    lien: '/propositions/fiche-de-box',
+    resume: "Fait main et coloré. Le site est un tableau en liège : chaque chien a sa fiche cartonnée scotchée, remplie au stylo bleu, avec son âge sur un post-it, dans des tons doux. Sur la fiche, la couleur des post-its indique l'entente : vert pour oui, rose pour non, jaune à voir.",
+    pour: "Le plus chaleureux et le plus proche de l'esprit du refuge, comme le tableau d'affichage qu'on trouve à l'entrée.",
+    couleurs: ['#cdb79a', '#fffefb', '#2a4277', '#f3e6a8', '#d3e3c2'],
+    police: "'Kalam', cursive",
+    echantillon: 'Madureira, 12 ans',
+  },
+];
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Propositions de design | Refuge Saint-Roch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,800&family=Kalam:wght@700&family=Young+Serif&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="cadre">
+    <h1>Nouveau site du refuge : deux propositions</h1>
+    <p class="chapo">Les deux versions utilisent le même contenu : les vrais textes et les 13 chiens actuellement à l'adoption. Seule l'apparence change. Ouvrez chacune sur ordinateur et sur téléphone, puis dites-nous laquelle vous préférez, ou ce que vous aimeriez mélanger.</p>
+    <ol class="liste">
+      {propositions.map((p) => (
+        <li class="prop">
+          <div class="prop__visuel">
+            <p class="prop__echantillon" style={`font-family:${p.police}`}>{p.echantillon}</p>
+            <ul class="prop__couleurs" aria-label="Couleurs">
+              {p.couleurs.map((c) => <li style={`background:${c}`}></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Proposition {p.lettre} : {p.nom}</h2>
+            <p>{p.resume}</p>
+            <p><strong>Points forts :</strong> {p.pour}</p>
+            <a class="bouton" href={p.lien}>Voir la proposition {p.lettre}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="note">La proposition B montre l'accueil, la liste des chiens et un exemple de fiche. La proposition retenue sera ensuite déclinée sur toutes les pages, et les bénévoles modifieront le contenu de la même façon quelle que soit l'apparence choisie.</p>
+  </main>
+</body>
+</html>
+
+<style>
+  :global(body) { margin: 0; background: #f6f6f4; color: #222; font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+  .cadre { max-width: 60rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) 1.25rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 0.6em; }
+  h2 { font-size: 1.5rem; margin: 0 0 0.5em; line-height: 1.2; }
+  .chapo { font-size: 1.15rem; max-width: 40rem; color: #444; }
+  .liste { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; gap: 1.5rem; }
+  .prop { background: #fff; border: 1px solid #e3e3df; border-radius: 12px; padding: 1.5rem; display: grid; gap: 1.5rem; }
+  @media (min-width: 46rem) { .prop { grid-template-columns: 17rem 1fr; align-items: center; } }
+  .prop__visuel { background: #f6f6f4; border-radius: 8px; padding: 1.25rem; }
+  .prop__echantillon { font-size: 1.6rem; line-height: 1.15; margin: 0 0 1rem; }
+  .prop__couleurs { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.4rem; }
+  .prop__couleurs li { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+  .bouton { display: inline-block; background: #222; color: #fff; padding: 0.7rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .bouton:hover { background: #444; }
+  .bouton:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+  .note { color: #555; max-width: 40rem; }
+</style>

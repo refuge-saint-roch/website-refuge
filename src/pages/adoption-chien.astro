@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import CarteChien from '../components/CarteChien.astro';
+import { getEntry, render } from 'astro:content';
+import { chiensALAdoption } from '../lib/chiens';
+import { majDe, majSite, dateFr } from '../lib/miseAJour';
+
+const chiens = await chiensALAdoption();
+const page = await getEntry('pages', 'adoption');
+// Date du dernier ajout ou de la dernière modification d'une fiche chien.
+const majListe = majDe('src/content/chiens') ?? majSite;
+const { Content } = await render(page!);
+---
+<Base titre="Chiens à l'adoption" description="Les chiens du refuge Saint-Roch (Essonne, 91) qui attendent une famille. Adoption sur rendez-vous.">
+  <section class="section">
+    <div class="conteneur">
+      <div class="intro">
+        <div class="prose">
+          <h1>{page!.data.titre}</h1>
+          <Content />
+          {majListe && <p class="maj">Liste mise à jour le {dateFr(majListe)}</p>}
+        </div>
+        <aside class="rdv">
+          <p>Les visites se font uniquement sur rendez-vous.</p>
+          <a class="bouton bouton--balle" href="/nous-contacter">Prendre rendez-vous</a>
+          <a href="/nos-conseils">Les étapes de l'adoption</a>
+        </aside>
+      </div>
+
+      <div class="filtres" role="group" aria-label="Filtrer les chiens">
+        <button type="button" data-filtre="tous" aria-pressed="true">Tous ({chiens.length})</button>
+        <button type="button" data-filtre="Mâle" aria-pressed="false">Mâles</button>
+        <button type="button" data-filtre="Femelle" aria-pressed="false">Femelles</button>
+        <button type="button" data-filtre="enfants" aria-pressed="false">OK avec les enfants</button>
+        <button type="button" data-filtre="senior" aria-pressed="false">Plus de 7 ans</button>
+      </div>
+
+      <div class="grille" id="grille">
+        {chiens.map((c) => <CarteChien chien={c} />)}
+      </div>
+      <p class="vide" id="vide" hidden>Aucun chien ne correspond à ce filtre pour le moment.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+  const cartes = document.querySelectorAll<HTMLElement>('#grille .carte');
+  const vide = document.getElementById('vide')!;
+  boutons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filtre!;
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let visibles = 0;
+      cartes.forEach((c) => {
+        const ok =
+          f === 'tous' ||
+          c.dataset.sexe === f ||
+          (f === 'enfants' && c.dataset.enfants === 'Oui') ||
+          (f === 'senior' && c.dataset.senior === 'oui');
+        c.hidden = !ok;
+        if (ok) visibles++;
+      });
+      vide.hidden = visibles > 0;
+    }),
+  );
+</script>
+
+<style>
+  .maj { font-size: 0.95rem; color: var(--gris); margin: 0; }
+  .intro { display: grid; gap: 2rem; margin-bottom: 2.5rem; }
+  @media (min-width: 56rem) { .intro { grid-template-columns: 1fr 18rem; align-items: end; } }
+  .rdv {
+    background: var(--sauge);
+    border-radius: var(--rayon);
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .rdv p { margin: 0; font-weight: 700; color: var(--pin); }
+
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .filtres button {
+    font: inherit;
+    font-size: 0.98rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--pin);
+    background: transparent;
+    color: var(--pin);
+    cursor: pointer;
+  }
+  .filtres button[aria-pressed='true'] { background: var(--pin); color: var(--papier); }
+
+  .grille {
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  }
+  /* Deux chiens par ligne sur téléphone, pour parcourir la liste sans défiler 13 écrans. */
+  @media (max-width: 36rem) {
+    .grille { grid-template-columns: 1fr 1fr; gap: 1.75rem 0.9rem; }
+  }
+  .vide { color: var(--gris); font-size: 1.1rem; }
+</style>

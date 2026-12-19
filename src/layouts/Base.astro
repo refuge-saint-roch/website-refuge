@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+import { infos, lignes } from '../lib/infos';
+import { telLien } from '../lib/chiens';
+import { majSite, dateFr } from '../lib/miseAJour';
+import { getImage } from 'astro:assets';
+import logo from '../images/refuge/logo.jpg';
+
+interface Props {
+  titre: string;
+  description?: string;
+}
+const { titre, description = "Refuge pour chiens Saint-Roch à Saulx-les-Chartreux (91, Essonne) : chiens à l'adoption, dons, parrainages et bénévolat." } = Astro.props;
+
+const nav = [
+  { href: '/adoption-chien', label: 'Chiens à adopter' },
+  { href: '/nos-conseils', label: "Comment adopter" },
+  { href: '/dons-parrainages', label: 'Dons et parrainages' },
+  { href: '/devenez-benevole', label: 'Bénévolat' },
+  { href: '/nous-contacter', label: 'Contact' },
+];
+const adresse = lignes(infos.adresse_postale);
+const [icone, logoPetit] = await Promise.all([
+  getImage({ src: logo, width: 64, format: 'png' }),
+  getImage({ src: logo, width: 96 }),
+]);
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const titreComplet = chemin === '/' ? 'Refuge Saint-Roch, refuge pour chiens dans l\'Essonne (91)' : `${titre} | Refuge Saint-Roch (91)`;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={icone.src} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="conteneur entete__ligne">
+        <a class="marque" href="/">
+          <img src={logoPetit.src} alt="" width="48" height="48" />
+          <span>Refuge Saint-Roch</span>
+        </a>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation principale (mobile)">
+            <ul>
+              {nav.map((l) => (
+                <li><a href={l.href} aria-current={chemin.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+        <nav class="nav-large" aria-label="Navigation principale">
+          <ul>
+            {nav.map((l) => (
+              <li><a href={l.href} aria-current={chemin.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="conteneur pied__grille">
+        <div>
+          <p class="pied__nom">Refuge Saint-Roch</p>
+          <p>Association salucéenne Saint-Roch, loi 1901<br />N° {infos.numero_association}, sous-préfecture de Palaiseau</p>
+        </div>
+        <div>
+          <p><strong>Visites uniquement sur rendez-vous</strong><br />
+          <a href={telLien(infos.telephone)}>{infos.telephone}</a><br />
+          <a href={`mailto:${infos.email}`}>{infos.email}</a></p>
+        </div>
+        <div>
+          {adresse.length > 0 && <p>Courrier :<br />{adresse.map((l) => <>{l}<br /></>)}</p>}
+          {infos.facebook && <p><a href={infos.facebook}>Suivre le refuge sur Facebook</a></p>}
+        </div>
+      </div>
+      {majSite && <p class="conteneur pied__maj">Site mis à jour le {dateFr(majSite)}</p>}
+    </footer>
+  </body>
+</html>
+
+<style>
+  .evitement {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--balle);
+    color: var(--pin);
+    padding: 0.5rem 1rem;
+    z-index: 10;
+  }
+  .evitement:focus { left: 0.5rem; }
+
+  .entete {
+    background: var(--pin);
+    color: var(--papier);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .entete__ligne {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.25rem;
+  }
+  .marque {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--papier);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin-right: auto;
+  }
+  .marque:hover { color: var(--balle); }
+  .marque img { border-radius: 50%; border: 2px solid var(--balle); flex-shrink: 0; }
+  .marque span { white-space: nowrap; }
+  @media (max-width: 36rem) {
+    .marque { font-size: 1.15rem; }
+  }
+
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--papier);
+    border-radius: 999px;
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--pin);
+    border-top: 1px solid var(--pin-clair);
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu a {
+    display: block;
+    padding: 0.65rem 0;
+    color: var(--papier);
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+  .menu a[aria-current='page'] { color: var(--balle); }
+
+  .nav-large { display: none; }
+  /* Sur grand écran : le nom à gauche, la navigation à droite, sur une seule ligne. */
+  @media (min-width: 64rem) {
+    .menu { display: none; }
+    .nav-large { display: block; }
+    .nav-large ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .nav-large a {
+      color: var(--papier);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-large a:hover { border-bottom-color: var(--papier); }
+    .nav-large a[aria-current='page'] { color: var(--balle); border-bottom-color: var(--balle); }
+  }
+
+  .pied {
+    background: var(--encre);
+    color: #cfd8d1;
+    padding-block: 3rem;
+    font-size: 0.95rem;
+  }
+  .pied a { color: var(--balle); display: inline-block; padding-block: 0.55rem; }
+  .pied p { line-height: 1.5; }
+  .pied__nom { font-family: var(--serif); font-size: 1.4rem; color: var(--papier); margin-bottom: 0.4rem; }
+  .pied__grille { display: grid; gap: 1.5rem; }
+  .pied__maj { margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.75; }
+  @media (min-width: 48rem) { .pied__grille { grid-template-columns: 1.2fr 1fr 1fr; } }
+</style>

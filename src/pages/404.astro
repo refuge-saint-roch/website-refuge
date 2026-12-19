@@ -1,0 +1,18 @@
+---
+// Sans ce fichier, Cloudflare Pages servirait l'accueil pour toute adresse inconnue.
+import Base from '../layouts/Base.astro';
+import { infos } from '../lib/infos';
+import { telLien } from '../lib/chiens';
+---
+<Base titre="Page introuvable">
+  <section class="section">
+    <div class="conteneur prose">
+      <h1>Cette page n'existe pas, ou plus.</h1>
+      <p class="chapo">Si vous cherchiez un chien, il a peut-être trouvé une famille. Les chiens qui attendent encore sont tous sur la liste.</p>
+      <div class="boutons">
+        <a class="bouton" href="/adoption-chien">Voir les chiens à adopter</a>
+        <a class="bouton bouton--contour" href={telLien(infos.telephone)}>Appeler le <span class="tel-num">{infos.telephone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

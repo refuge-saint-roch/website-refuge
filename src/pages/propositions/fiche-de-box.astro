@@ -1,0 +1,342 @@
+---
+// Proposition B : « Tableau du refuge ». Maquette de présentation, à supprimer avant la mise en ligne.
+import { render } from 'astro:content';
+import infos from '../../data/infos.json';
+import { chiensALAdoption, age, moisAnnee, estSenior, telLien, minuscule } from '../../lib/chiens';
+
+const chiens = await chiensALAdoption();
+const vedette = chiens.find((c) => c.id === 'madureira') ?? chiens[0];
+const { Content } = await render(vedette);
+const hero = [chiens[3], chiens[0], chiens[8]].filter(Boolean);
+const rot = ['-0.8deg', '0.6deg', '-0.3deg', '0.9deg', '-0.5deg', '0.3deg'];
+const scotchs = ['var(--scotch)'];
+const postits = ['var(--jaune)'];
+// La couleur du post-it dit la réponse : vert = oui, rose = non, jaune = à voir.
+const couleurEntente = (v: string) => (v === 'Oui' ? 'var(--vert)' : v === 'Non' ? 'var(--rose)' : 'var(--jaune)');
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Proposition B, tableau du refuge | Refuge Saint-Roch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="entete">
+    <div class="cadre entete__ligne">
+      <a class="marque" href="#">Refuge Saint-Roch</a>
+      <nav aria-label="Navigation principale">
+        <a href="#chiens">Chiens à adopter</a>
+        <a href="#aider">Aider le refuge</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="tel manuscrit" href={telLien(infos.telephone)}>{infos.telephone}</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero cadre">
+      <div class="hero__texte">
+        <h1>{chiens.length} chiens attendent une famille.</h1>
+        <p class="chapo">Au refuge Saint-Roch, chaque box a sa fiche : le nom du chien, son âge, son caractère. Les voici, telles que les bénévoles les remplissent.</p>
+        <div class="boutons">
+          <a class="bouton" href="#chiens">Lire les fiches</a>
+          <a class="bouton bouton--blanc" href={telLien(infos.telephone)}>Prendre rendez-vous</a>
+        </div>
+        <div class="hero__postits">
+          <p class="postit manuscrit" style="--p: var(--jaune); --r: -1.5deg">Visites uniquement sur rendez-vous<br /><strong>{infos.telephone}</strong></p>
+          <p class="postit manuscrit" style="--p: var(--bleu); --r: 1.5deg">Promenades tous les jours<br /><strong>9 h 30 et 16 h</strong></p>
+        </div>
+      </div>
+      <div class="hero__mur" aria-hidden="true">
+        {hero.map((c, i) => (
+          <div class={`fiche fiche--mini fiche--h${i + 1}`} style={`--s:${scotchs[i]}`}>
+            <img src={c.data.photo} alt="" width="360" height="300" />
+            <p class="manuscrit">{c.data.nom}, {age(c.data.naissance)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section cadre" id="chiens">
+      <h2>Les fiches des pensionnaires</h2>
+      <p class="intro">Cliquez sur une fiche pour tout savoir du chien.</p>
+      <ul class="grille">
+        {chiens.map((c, i) => (
+          <li class="fiche" style={`--r:${rot[i % rot.length]}; --s:${scotchs[i % scotchs.length]}`}>
+            <a href={`/chiens/${c.id}`} class="fiche__lien">
+              <span class="fiche__photo">
+                <img src={c.data.photo} alt={`${c.data.nom}, ${c.data.race}`} width="520" height="400" loading="lazy" />
+                {c.data.statut === 'réservé' && <span class="tampon">Réservé</span>}
+              </span>
+              <span class="postit postit--age manuscrit" style={`--p:${postits[i % postits.length]}`}>{age(c.data.naissance)}</span>
+              <span class="fiche__nom manuscrit">{c.data.nom}</span>
+            </a>
+            <dl class="lignes">
+              <div><dt>{c.data.sexe === 'Femelle' ? 'Née en' : 'Né en'}</dt><dd class="manuscrit">{moisAnnee(c.data.naissance)}</dd></div>
+              <div><dt>Race</dt><dd class="manuscrit">{c.data.race}</dd></div>
+              <div><dt>Enfants</dt><dd class="manuscrit">{c.data.enfants}</dd></div>
+              <div><dt>Chats</dt><dd class="manuscrit">{c.data.chats}</dd></div>
+            </dl>
+            {estSenior(c) && <p class="postit postit--note manuscrit" style="--p: var(--rose)">Plus de 7 ans : participation libre</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section cadre">
+      <article class="fiche fiche--grande">
+        <img src={vedette.data.photo} alt={vedette.data.nom} width="800" height="800" loading="lazy" />
+        <div>
+          <p class="fiche__nom manuscrit">{vedette.data.nom}</p>
+          <p class="sous-titre">{vedette.data.sexe}, {minuscule(vedette.data.race)}, {age(vedette.data.naissance)}</p>
+          <div class="texte"><Content /></div>
+          <ul class="entente" aria-label="Entente">
+            <li class="postit manuscrit" style={`--p:${couleurEntente(vedette.data.enfants)}; --r:-2deg`}>Enfants<strong>{vedette.data.enfants}</strong></li>
+            <li class="postit manuscrit" style={`--p:${couleurEntente(vedette.data.chiens)}; --r:1.5deg`}>Chiens<strong>{vedette.data.chiens}</strong></li>
+            <li class="postit manuscrit" style={`--p:${couleurEntente(vedette.data.chats)}; --r:-1deg`}>Chats<strong>{vedette.data.chats}</strong></li>
+          </ul>
+          <dl class="lignes">
+            <div><dt>Santé</dt><dd class="manuscrit">{vedette.data.sante}</dd></div>
+            <div><dt>Taille</dt><dd class="manuscrit">{vedette.data.taille}</dd></div>
+            <div><dt>Adoption</dt><dd class="manuscrit">{estSenior(vedette) ? 'Participation libre' : 'De 100 à 230 €'}</dd></div>
+          </dl>
+          <div class="boutons">
+            <a class="bouton" href={telLien(infos.telephone)}>Rencontrer {vedette.data.nom}</a>
+            <a class="bouton bouton--blanc" href="#aider">Parrainer {vedette.data.nom}</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section cadre" id="aider">
+      <h2>Aider le refuge</h2>
+      <div class="aider">
+        <div class="postit postit--grand" style="--p: var(--jaune); --r: -1.5deg">
+          <h3 class="manuscrit">Parrainer un chien</h3>
+          <p>Un chien coûte environ 2 € par jour au refuge. Votre don ouvre droit à 66 % de réduction d'impôt : 100 € ne vous coûtent que 34 €.</p>
+        </div>
+        <div class="postit postit--grand" style="--p: var(--vert); --r: 1deg">
+          <h3 class="manuscrit">Promener les chiens</h3>
+          <p>En semaine de 9 h 30 à 11 h et de 16 h à 17 h 30. Le week-end de 10 h à 11 h 30 et de 16 h à 17 h 30.</p>
+        </div>
+        <div class="postit postit--grand" style="--p: var(--bleu); --r: -0.5deg">
+          <h3 class="manuscrit">Accueillir chez vous</h3>
+          <p>Devenez famille d'accueil pour un chien trop fragile pour le refuge. Nourriture et vétérinaire sont pris en charge.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="cadre pied__grille">
+      <div>
+        <p class="pied__nom">Refuge Saint-Roch</p>
+        <p>Refuge pour chiens à Saulx-les-Chartreux (91). Association loi 1901 depuis 1999.</p>
+      </div>
+      <div>
+        <p><a href={telLien(infos.telephone)}>{infos.telephone}</a><br /><a href={`mailto:${infos.email}`}>{infos.email}</a></p>
+        <p>Visites uniquement sur rendez-vous.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --liege: #cdb79a;
+    --bois: #5a4636;
+    --carte: #fffefb;
+    --bic: #2a4277;
+    --marge: #b9605a;
+    --encre: #2e261f;
+    --ligne: #dbe2ee;
+    --scotch: #ece3cf;
+    --jaune: #f3e6a8;
+    --rose: #eccbd2;
+    --vert: #d3e3c2;
+    --bleu: #cfe0ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--encre);
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-variation-settings: 'wdth' 100;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    /* Tableau en liège */
+    background-color: var(--liege);
+    background-image:
+      radial-gradient(rgba(90, 60, 30, 0.14) 1px, transparent 1.5px),
+      radial-gradient(rgba(255, 245, 225, 0.35) 1px, transparent 1.5px),
+      radial-gradient(rgba(110, 80, 45, 0.1) 2px, transparent 2.5px);
+    background-size: 9px 9px, 13px 13px, 23px 23px;
+    background-position: 0 0, 4px 7px, 11px 3px;
+  }
+  img { display: block; max-width: 100%; height: auto; object-fit: cover; object-position: 50% 30%; }
+  a { color: var(--bic); }
+  :focus-visible { outline: 3px solid var(--bic); outline-offset: 3px; }
+  h1, h2 { font-variation-settings: 'wdth' 70; font-weight: 800; line-height: 0.98; margin: 0 0 0.4em; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(3rem, 8vw, 6.2rem); }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  h3 { margin: 0 0 0.3em; }
+  p { margin: 0 0 1em; }
+  .manuscrit { font-family: 'Kalam', cursive; color: var(--bic); }
+  .cadre { max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .section { padding-block: clamp(3rem, 7vw, 5rem); }
+  .chapo { font-size: 1.2rem; max-width: 34rem; font-weight: 500; }
+  .intro { font-size: 1.1rem; font-weight: 500; }
+
+  /* Le cadre en bois du tableau */
+  .entete { background: var(--bois); color: #fff; border-bottom: 5px solid #47372a; }
+  .entete__ligne { display: flex; align-items: center; gap: 1.5rem; min-height: 4.2rem; flex-wrap: wrap; }
+  .marque { color: #fff; text-decoration: none; font-weight: 800; font-variation-settings: 'wdth' 70; font-size: 1.7rem; margin-right: auto; }
+  .entete nav { display: flex; gap: 1.25rem; }
+  .entete nav a { color: #fff; text-decoration: none; }
+  .entete nav a:hover { text-decoration: underline; }
+  .tel {
+    background: var(--jaune); color: var(--bic); padding: 0.3rem 0.9rem; font-weight: 700; font-size: 1.15rem;
+    text-decoration: none; transform: rotate(-1.5deg);
+  }
+  @media (max-width: 46rem) {
+    .entete nav { display: none; }
+    .entete__ligne { flex-wrap: nowrap; gap: 0.75rem; }
+    .marque { font-size: 1.3rem; }
+    .tel { white-space: nowrap; font-size: 1rem; }
+  }
+
+  .bouton {
+    display: inline-block; padding: 0.8rem 1.3rem; border-radius: 4px; font-weight: 700;
+    background: var(--bic); color: #fff; text-decoration: none; border: 2px solid var(--bic);
+  }
+  .bouton:hover { background: #1f3360; border-color: #1f3360; color: #fff; }
+  .bouton--blanc { background: #fff; color: var(--bic); border-color: #fff; }
+  .bouton--blanc:hover { background: var(--jaune); border-color: var(--jaune); color: var(--bic); }
+  .boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Post-it : la couleur porte l'information quand il y en a une. */
+  .postit {
+    display: block;
+    background: var(--p, var(--jaune));
+    color: var(--bic);
+    padding: 0.7rem 0.9rem;
+    transform: rotate(var(--r, 0deg));
+    box-shadow: 0 8px 12px -10px rgba(0, 0, 0, 0.35);
+    line-height: 1.25;
+  }
+  .postit strong { display: block; font-size: 1.25em; }
+
+  /* La fiche cartonnée scotchée : l'élément signature. */
+  .fiche {
+    position: relative;
+    background: var(--carte);
+    padding: 0.9rem 0.9rem 1.1rem;
+    transform: rotate(var(--r, 0deg));
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 14px 22px -16px rgba(0, 0, 0, 0.45);
+    list-style: none;
+  }
+  .fiche::before {
+    content: '';
+    position: absolute;
+    top: -0.8rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.6rem;
+    background: var(--s, var(--scotch));
+    opacity: 0.9;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    transform: translateX(-50%) rotate(-3deg);
+    z-index: 2;
+  }
+  .fiche__lien { text-decoration: none; display: block; position: relative; }
+  .fiche__photo { display: block; position: relative; }
+  .fiche__photo img { width: 100%; aspect-ratio: 13 / 10; }
+  .postit--age {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.9rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 0.5rem 0.7rem;
+    transform: rotate(4deg);
+    z-index: 2;
+  }
+  .tampon {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    border: 3px solid var(--marge); color: var(--marge); background: rgba(255, 255, 255, 0.8);
+    font-weight: 900; font-size: 1.8rem; padding: 0.1rem 0.8rem; border-radius: 6px;
+  }
+  .fiche__nom {
+    display: block;
+    font-size: 2.1rem; font-weight: 700; line-height: 1.1;
+    margin: 0.5rem 0 0.2rem; padding-bottom: 0.15rem;
+    border-bottom: 2px solid var(--marge);
+  }
+  .fiche__lien:hover .fiche__nom { text-decoration: underline; }
+  .lignes { margin: 0; }
+  .lignes div {
+    display: grid; grid-template-columns: 5.6rem 1fr; align-items: baseline; gap: 0.5rem;
+    border-bottom: 1px solid var(--ligne); padding: 0.2rem 0;
+  }
+  .lignes dt { font-size: 0.82rem; color: #5b5f66; }
+  .lignes dd { margin: 0; font-size: 1.12rem; line-height: 1.35; }
+  .postit--note { margin: 0.9rem 0 -0.2rem; transform: rotate(-2deg); font-size: 1.05rem; width: fit-content; }
+
+  .grille {
+    list-style: none; margin: 2.5rem 0 0; padding: 0;
+    display: grid; gap: 3rem 2.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .hero { display: grid; gap: 3rem; padding-block: clamp(3rem, 7vw, 5.5rem); align-items: center; }
+  @media (min-width: 58rem) { .hero { grid-template-columns: 1.05fr 1fr; } }
+  .hero__postits { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; }
+  .hero__postits .postit { width: 13rem; font-size: 1.1rem; margin: 0; }
+  .hero__mur { position: relative; min-height: 31rem; }
+  .fiche--mini { position: absolute; width: min(58%, 16rem); padding-bottom: 0.4rem; }
+  .fiche--mini img { width: 100%; aspect-ratio: 6 / 5; }
+  .fiche--mini p { font-size: 1.4rem; margin: 0.4rem 0 0; }
+  .fiche--h1 { left: 0; top: 1.5rem; --r: -3deg; }
+  .fiche--h2 { left: 42%; top: 0; --r: 2deg; z-index: 2; }
+  .fiche--h3 { left: 30%; top: 14.5rem; --r: -1.5deg; z-index: 3; }
+  @media (max-width: 40rem) {
+    .hero__mur { min-height: 25rem; }
+    .fiche--h3 { top: 11.5rem; }
+  }
+
+  .fiche--grande { display: grid; gap: 2rem; padding: 1.25rem; --r: -0.4deg; }
+  @media (min-width: 56rem) { .fiche--grande { grid-template-columns: 1fr 1.1fr; padding: 2rem; } }
+  .fiche--grande img { width: 100%; aspect-ratio: 1; }
+  .fiche--grande .fiche__nom { font-size: 3.4rem; }
+  .sous-titre { color: #5b5f66; margin-top: 0.4rem; }
+  .texte { max-width: 36rem; }
+  .entente { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .entente .postit { width: 8.5rem; font-size: 1rem; }
+  .fiche--grande .lignes { margin-bottom: 1.5rem; }
+
+  .aider { display: grid; gap: 2rem; margin-top: 1.5rem; }
+  @media (min-width: 52rem) { .aider { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .postit--grand { padding: 1.4rem 1.4rem 1.6rem; color: var(--encre); position: relative; }
+  .postit--grand::before {
+    content: ''; position: absolute; top: -0.5rem; left: 50%; width: 1.1rem; height: 1.1rem;
+    border-radius: 50%; background: var(--marge); transform: translateX(-50%);
+    box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .postit--grand h3 { font-size: 1.7rem; line-height: 1.1; }
+  .postit--grand p { margin: 0; }
+
+  .pied { background: var(--bois); color: #eadccd; padding-block: 2.5rem; border-top: 5px solid #47372a; }
+  .pied a { color: #fff; }
+  .pied__nom { font-weight: 800; font-variation-settings: 'wdth' 70; font-size: 1.8rem; color: #fff; margin-bottom: 0.3rem; }
+  .pied__grille { display: grid; gap: 1.5rem; }
+  @media (min-width: 48rem) { .pied__grille { grid-template-columns: 1.4fr 1fr; } }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>

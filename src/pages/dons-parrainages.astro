@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { infos, lignes } from '../lib/infos';
+import { chiensALAdoption } from '../lib/chiens';
+import Photo from '../components/Photo.astro';
+
+const page = await getEntry('pages', 'dons');
+const { Content } = await render(page!);
+const chiens = await chiensALAdoption();
+---
+<Base titre="Dons et parrainages" description="Faites un don ou parrainez un chien du refuge Saint-Roch (Essonne, 91). 66 % de réduction d'impôt, reçu fiscal envoyé par mail.">
+  <section class="section">
+    <div class="conteneur dons">
+      <div class="prose">
+        <h1>{page!.data.titre}</h1>
+        <Content />
+      </div>
+      <aside class="calcul" aria-label="Exemple de réduction d'impôt">
+        <p class="calcul__montant">100 €</p>
+        <p>de don ne vous coûtent que</p>
+        <p class="calcul__montant calcul__montant--net">34 €</p>
+        <p>après réduction d'impôt.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sauge" id="parrainer">
+    <div class="conteneur">
+      {/* Le lien HelloAsso se renseigne dans Pages CMS, « Informations du refuge ». Vide : le bloc est masqué. */}
+      {infos.lien_dons ? (
+        <>
+          <h2>Donner en ligne</h2>
+          <p><a class="bouton bouton--balle" href={infos.lien_dons}>Faire un don par carte bancaire</a></p>
+          <h3 class="parrain-titre">Parrainer un chien en particulier</h3>
+          <p>Indiquez son nom dans le message de votre don. Vous recevrez de ses nouvelles par mail.</p>
+        </>
+      ) : (
+        <>
+          <h2>Parrainer un chien en particulier</h2>
+          <p>Envoyez votre don par chèque{infos.rib && ' ou par virement'} en indiquant le nom du chien. Vous recevrez de ses nouvelles par mail.</p>
+        </>
+      )}
+      <ul class="parrains">
+        {chiens.map((c) => (
+          <li data-nom={c.data.nom}>
+            <a href={`/chiens/${c.id}`}>
+              <Photo src={c.data.photo} alt="" width={80} widths={[80, 160]} sizes="80px" />
+              <span>{c.data.nom}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur autres">
+      <div>
+        <h2>{infos.rib ? 'Par chèque ou virement' : 'Par chèque'}</h2>
+        <p>Envoyez votre chèque à l'ordre de l'Association salucéenne Saint-Roch :</p>
+        <p class="adresse">{lignes(infos.adresse_postale).map((l) => <>{l}<br /></>)}</p>
+        {infos.rib && <p>Coordonnées bancaires : <br /><strong>{infos.rib}</strong></p>}
+      </div>
+      {infos.dons_materiels && (
+        <div>
+          <h2>Dons en nature</h2>
+          <p>Nous acceptons avec plaisir :</p>
+          <p>{infos.dons_materiels}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const nom = new URLSearchParams(location.search).get('chien');
+  if (nom) {
+    const li = document.querySelector<HTMLElement>(`.parrains li[data-nom="${CSS.escape(nom)}"]`);
+    li?.classList.add('choisi');
+  }
+</script>
+
+<style>
+  .dons { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .dons { grid-template-columns: 1fr 17rem; align-items: center; } }
+  .calcul {
+    background: var(--pin);
+    color: var(--papier);
+    border-radius: var(--rayon);
+    padding: 1.75rem;
+    text-align: center;
+  }
+  .calcul p { margin: 0; }
+  .calcul__montant { font-family: var(--serif); font-size: 2.6rem; line-height: 1.1; }
+  .calcul__montant--net { color: var(--balle); font-size: 3.4rem; margin-top: 0.5rem !important; }
+
+  .parrain-titre { margin-top: 2.5rem; }
+  .parrains {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: 1rem;
+  }
+  .parrains a { display: grid; justify-items: center; gap: 0.4rem; text-decoration: none; color: var(--pin); font-family: var(--serif); }
+  .parrains img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 3px solid transparent; }
+  .parrains a:hover img { border-color: var(--pin); }
+  .parrains .choisi img { border-color: var(--pin); box-shadow: 0 0 0 4px var(--balle); }
+
+  .autres { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .autres { grid-template-columns: 1fr 1fr; } }
+  .adresse { font-weight: 700; }
+</style>

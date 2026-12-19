@@ -1,0 +1,23 @@
+# Anciennes adresses du site Wix -> nouvelles adresses (garde le référencement Google)
+/devenez-b%C3%A9n%C3%A9vole   /devenez-benevole           301
+/devenez-bénévole             /devenez-benevole           301
+/devenez-famille-d-accueil    /devenez-benevole#famille-accueil 301
+# Page Actualités retirée pour l'instant (302 : temporaire, elle pourra revenir)
+/actualites                   /                           302
+/actualit%C3%A9s              /                           302
+/actualités                   /                           302
+/fidj                         /chiens/fidj                301
+/tara                         /chiens/tara                301
+/rumbo                        /chiens/rumbo               301
+/copie-de-rumbo               /chiens/nala                301
+/copie-de-rex                 /chiens/madureira           301
+/aron                         /chiens/aron                301
+/olaf                         /chiens/olaf                301
+/gaia                         /chiens/gaia                301
+/savane                       /chiens/savane              301
+/fidji                        /chiens/fidji               301
+/origan                       /chiens/origan              301
+/blakar                       /chiens/blakar              301
+/archibald                    /chiens/archibald           301
+# Chiens adoptés ou retirés depuis : on renvoie vers la liste
+/laki                         /adoption-chien             301

@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { infos } from '../lib/infos';
+import Photo from '../components/Photo.astro';
+import { chiensALAdoption, quelquesChiens } from '../lib/chiens';
+
+const chiens = await chiensALAdoption();
+const mosaique = chiens.slice(0, 5);
+const accueil = await getEntry('pages', 'accueil');
+const { Content } = await render(accueil!);
+// Parrainage : un chien présent, autre que ceux de la mosaïque.
+// Promenades et famille d'accueil : photos fixes.
+const [chienParrainage] = quelquesChiens(chiens, 1, mosaique.length);
+const aides = [
+  {
+    titre: 'Parrainer un chien',
+    texte: 'Un chien coûte environ 60 € par mois au refuge. Votre parrainage ouvre droit à 66 % de réduction d’impôt.',
+    action: 'Faire un don ou parrainer',
+    lien: '/dons-parrainages',
+    image: chienParrainage?.data.photo,
+  },
+  {
+    titre: 'Promener les chiens',
+    texte: 'Matins et fins d’après-midi, en semaine comme le week-end. Il suffit d’un peu de temps et de bonnes chaussures.',
+    action: 'Devenir bénévole',
+    lien: '/devenez-benevole#au-refuge',
+    image: '/images/refuge/benevole.jpg',
+  },
+  {
+    titre: 'Accueillir chez vous',
+    texte: 'Pour les chiens trop fragiles pour le refuge. La nourriture et le vétérinaire sont pris en charge.',
+    action: 'Devenir famille d’accueil',
+    lien: '/devenez-benevole#famille-accueil',
+    image: '/images/refuge/famille-accueil.jpg',
+    // Les personnes et le chien sont dans le bas de la photo : on cadre plus bas.
+    cadrage: '50% 80%',
+  },
+];
+
+const nombres = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf', 'vingt'];
+// Les chiens réservés restent affichés, mais ne sont pas comptés dans le titre.
+const n = chiens.filter((c) => c.data.statut === 'disponible').length;
+const nEnLettres = n <= 20 ? nombres[n] : String(n);
+const titre =
+  n === 0 ? "Aucun chien n'est à l'adoption en ce moment."
+  : n === 1 ? 'Un chien attend une famille.'
+  : `${nEnLettres.charAt(0).toUpperCase() + nEnLettres.slice(1)} chiens attendent une famille.`;
+---
+<Base titre="Accueil">
+  <section class="hero">
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <h1>{titre}</h1>
+        <p class="chapo">Le refuge Saint-Roch accueille des chiens abandonnés à Saulx-les-Chartreux, dans l'Essonne. Tous sont identifiés, vaccinés et suivis par un vétérinaire.</p>
+        <div class="boutons">
+          <a class="bouton" href="/adoption-chien">Voir les chiens</a>
+          <a class="bouton bouton--contour" href="/nos-conseils">Comment adopter</a>
+        </div>
+      </div>
+      <ul class="mosaique" aria-label="Quelques pensionnaires">
+        {mosaique.map((c, i) => (
+          <li class={`mosaique__case mosaique__case--${i + 1}`}>
+            <a href={`/chiens/${c.id}`}>
+              <Photo src={c.data.photo} alt="" width={400} widths={[300, 500, 800]} sizes="(max-width: 56rem) 60vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
+              <span>{c.data.nom}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sauge">
+    <div class="conteneur refuge">
+      <div class="prose">
+        <h2>{accueil!.data.titre}</h2>
+        <Content />
+      </div>
+      <div class="refuge__photos">
+        <Photo src="/images/refuge/jardin.jpg" alt="Le jardin central du refuge" width={700} widths={[500, 1000]} sizes="(max-width: 56rem) 100vw, 560px" />
+        <Photo src="/images/refuge/niches.jpg" alt="Les niches au centre du refuge" width={350} widths={[350, 700]} sizes="(max-width: 56rem) 50vw, 280px" />
+        <Photo src="/images/refuge/espace.jpg" alt="L'espace central entre les enclos" width={350} widths={[350, 700]} sizes="(max-width: 56rem) 50vw, 280px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur aider">
+      <h2>Trois façons d'aider</h2>
+      <ul class="aider__grille">
+        {aides.map((a) => (
+          <li class="aide">
+            {a.image && <Photo class="aide__image" style={a.cadrage && `object-position: ${a.cadrage}`} src={a.image} alt="" width={380} widths={[380, 600]} sizes="(max-width: 48rem) 100vw, 360px" />}
+            <div class="aide__texte">
+              <h3><a href={a.lien}>{a.titre}</a></h3>
+              <p>{a.texte}</p>
+              <span class="aide__action" aria-hidden="true">{a.action}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {infos.facebook && (
+    <section class="section section--pin">
+      <div class="conteneur">
+        <h2>Des nouvelles du refuge</h2>
+        <p class="actu">Le quotidien des chiens est raconté sur <a href={infos.facebook}>la page Facebook du refuge</a>.</p>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem); overflow: hidden; }
+  .hero__grille { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 56rem) { .hero__grille { grid-template-columns: 1fr 1.05fr; } }
+  .hero h1 { max-width: 13ch; }
+  .hero .chapo { margin-bottom: 1.75rem; }
+
+  .mosaique {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(4.5rem, auto);
+    gap: 0.6rem;
+  }
+  .mosaique__case a { position: relative; display: block; height: 100%; border-radius: var(--rayon); overflow: hidden; }
+  .mosaique__case img { width: 100%; height: 100%; object-fit: cover; }
+  .mosaique__case span {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    background: var(--papier);
+    color: var(--pin);
+    font-family: var(--serif);
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+  }
+  .mosaique__case--1 { grid-column: 1 / 5; grid-row: 1 / 4; }
+  .mosaique__case--2 { grid-column: 5 / 7; grid-row: 1 / 3; }
+  .mosaique__case--3 { grid-column: 5 / 7; grid-row: 3 / 5; }
+  .mosaique__case--4 { grid-column: 1 / 3; grid-row: 4 / 6; }
+  .mosaique__case--5 { grid-column: 3 / 5; grid-row: 4 / 6; }
+  .mosaique { grid-template-rows: repeat(5, clamp(4rem, 9vw, 6.5rem)); }
+
+  .aider__grille {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) { .aider__grille { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Toute la carte est cliquable : le lien du titre la recouvre (::after). */
+  .aide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--blanc);
+    /* Bordure vert pâle : les cartes blanches restent visibles sur le fond clair. */
+    border: 2px solid var(--sauge);
+    border-radius: var(--rayon);
+    overflow: hidden;
+  }
+  .aide__image { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.4s ease; }
+  .aide:hover .aide__image { transform: scale(1.03); }
+  /* Sur téléphone, photos plus basses pour ne pas empiler trois grands blocs. */
+  @media (max-width: 47.99rem) { .aide__image { aspect-ratio: 2 / 1; } }
+  .aide__texte { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.4rem 1.4rem; }
+  .aide h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .aide h3 a { color: inherit; text-decoration: none; }
+  .aide h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--rayon); }
+  .aide h3 a:focus-visible { outline: none; }
+  .aide:has(a:focus-visible) { outline: 3px solid var(--pin); outline-offset: 3px; }
+  .aide p { color: var(--gris); margin-bottom: 1.25rem; }
+  /* Le lien d'action reste aligné en bas des trois cartes. */
+  .aide__action {
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--pin-clair);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .aide:hover .aide__action { color: var(--pin); }
+
+  .refuge { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .refuge { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+  .refuge__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .refuge__photos img { border-radius: var(--rayon); width: 100%; height: 100%; object-fit: cover; }
+  .refuge__photos img:first-child { grid-column: 1 / 3; aspect-ratio: 7 / 5; }
+  .refuge__photos img:not(:first-child) { aspect-ratio: 1; }
+
+  .actu { font-size: 1.15rem; }
+</style>

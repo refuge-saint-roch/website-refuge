@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import { infos, lignes } from '../lib/infos';
+import { telLien } from '../lib/chiens';
+
+// Formulaire envoyé par Web3Forms (gratuit, 250 messages/mois) vers l'e-mail du refuge.
+// La clé se crée sur web3forms.com avec l'adresse du refuge, puis se colle dans
+// l'interface d'édition (« Informations du refuge »). Sans clé, pas de formulaire :
+// la carte « Par e-mail » suffit.
+const cle = infos.cle_formulaire;
+const merci = new URL('/merci', Astro.site).toString();
+const adresse = lignes(infos.adresse_postale);
+---
+<Base titre="Contact" description="Contacter le refuge pour chiens Saint-Roch à Saulx-les-Chartreux (91) : téléphone, e-mail, adresse postale.">
+  <section class="section">
+    <div class="conteneur">
+      <h1>Nous contacter</h1>
+      <p class="chapo">Le refuge se visite uniquement sur rendez-vous. Appelez-nous ou écrivez-nous, nous vous répondrons dès que possible.</p>
+
+      <ul class="moyens">
+        <li class="moyen">
+          <h2>Par téléphone</h2>
+          <p>Le plus simple pour prendre rendez-vous.</p>
+          <a class="bouton bouton--balle" href={telLien(infos.telephone)}><span class="tel-num">{infos.telephone}</span></a>
+        </li>
+        <li class="moyen">
+          <h2>Par e-mail</h2>
+          <p>{cle ? 'Avec le formulaire plus bas, ou directement à :' : 'Pour une question, une demande de parrainage ou de bénévolat.'}</p>
+          <a class="bouton bouton--contour" href={`mailto:${infos.email}`}>{infos.email}</a>
+        </li>
+        {infos.facebook && (
+          <li class="moyen">
+            <h2>Sur Facebook</h2>
+            <p>Par message privé, et pour suivre le quotidien des chiens.</p>
+            <a class="bouton bouton--contour" href={infos.facebook}>Page Facebook du refuge</a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  {(adresse.length > 0 || infos.abandon) && (
+    <section class="section section--sauge">
+      <div class="conteneur pratique">
+        {adresse.length > 0 && (
+          <div>
+            <h2>Courrier</h2>
+            <p class="adresse">{adresse.map((l) => <>{l}<br /></>)}</p>
+            <p class="note">C'est une simple boîte aux lettres : nous ne recevons personne à cette adresse. Le refuge se trouve ailleurs à Saulx-les-Chartreux.</p>
+          </div>
+        )}
+        {infos.abandon && (
+          <div>
+            <h2>Vous ne pouvez plus garder votre chien ?</h2>
+            <p>{infos.abandon.replace(/ (€|%)/g, "\u00a0$1")}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {cle && (
+    <section class="section">
+      <div class="conteneur">
+        <form class="formulaire" action="https://api.web3forms.com/submit" method="POST">
+          <h2>Nous écrire</h2>
+          <input type="hidden" name="access_key" value={cle} />
+          <input type="hidden" name="subject" value="Nouveau message depuis le site du refuge" />
+          <input type="hidden" name="from_name" value="Site du refuge Saint-Roch" />
+          <input type="hidden" name="redirect" value={merci} id="redirection" />
+          <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="formulaire__ligne">
+            <label>Votre nom<input name="nom" autocomplete="name" required /></label>
+            <label>Votre e-mail<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <div class="formulaire__ligne">
+            <label>Votre téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" /></label>
+            <label>Sujet
+              <select name="sujet">
+                <option>Adoption</option>
+                <option>Parrainage ou don</option>
+                <option>Bénévolat</option>
+                <option>Famille d'accueil</option>
+                <option>Autre</option>
+              </select>
+            </label>
+          </div>
+          <label>Votre message<textarea name="message" rows="6" required></textarea></label>
+          <button class="bouton" type="submit">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  // Revient sur la page « merci » du site courant (utile pour les préversions *.pages.dev).
+  const r = document.getElementById('redirection') as HTMLInputElement | null;
+  if (r) r.value = `${location.origin}/merci`;
+</script>
+
+<style>
+  .moyens {
+    list-style: none;
+    padding: 0;
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 52rem) { .moyens { grid-auto-flow: column; grid-auto-columns: 1fr; } }
+
+  .moyen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--blanc);
+    border: 2px solid var(--sauge);
+    border-radius: var(--rayon);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+  }
+  .moyen h2 { font-size: 1.4rem; margin: 0 0 0.35rem; }
+  .moyen p { color: var(--gris); margin: 0 0 1.25rem; }
+  /* Les boutons restent alignés en bas des cartes, et une longue adresse e-mail peut se couper. */
+  .moyen .bouton { margin-top: auto; max-width: 100%; overflow-wrap: anywhere; }
+
+  .pratique { display: grid; gap: 2.5rem; }
+  @media (min-width: 52rem) { .pratique { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .pratique h2 { font-size: 1.5rem; }
+  .pratique p { max-width: var(--texte); }
+  .adresse { font-size: 1.15rem; color: var(--pin); }
+  .note { color: var(--gris); font-size: 0.95rem; }
+
+  .formulaire {
+    max-width: 46rem;
+    background: var(--blanc);
+    border-radius: var(--rayon);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    display: grid;
+    gap: 1rem;
+    border: 2px solid var(--sauge);
+  }
+  .formulaire h2 { margin: 0; }
+  .formulaire__ligne { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .formulaire__ligne { grid-template-columns: 1fr 1fr; } }
+  .formulaire label { display: grid; gap: 0.3rem; font-weight: 700; color: var(--pin); }
+  .formulaire input,
+  .formulaire select,
+  .formulaire textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--encre);
+    padding: 0.65rem 0.8rem;
+    border: 2px solid #c5d0c2;
+    border-radius: 10px;
+    background: var(--papier);
+  }
+  .formulaire input:focus,
+  .formulaire select:focus,
+  .formulaire textarea:focus { border-color: var(--pin); outline: none; }
+  .piege { display: none; }
+  .formulaire button { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
+</style>

@@ -1,0 +1,281 @@
+# Configuration de l'interface d'édition Pages CMS (https://pagescms.org/docs/reference.md)
+# Les bénévoles modifient le contenu ici, sans toucher au code.
+# Chaque champ correspond au schéma de src/content.config.ts : un champ obligatoire
+# côté site doit l'être aussi ici, sinon la mise à jour du site échoue.
+
+# Les photos sont stockées dans src/images (Astro les optimise au build) ;
+# le chemin écrit dans le contenu est « /images/... » (voir src/lib/images.ts).
+media:
+  - name: images
+    label: Photos
+    input: src/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: chiens
+    label: Chiens à l'adoption
+    type: collection
+    path: src/content/chiens
+    filename: "{primary}.md"
+    create:
+      label: Ajouter un chien
+    # Renommer le fichier changerait l'adresse de la fiche (liens Facebook cassés).
+    operations:
+      rename: false
+    view:
+      fields: [photo, nom, statut, race]
+      primary: nom
+      sort: [nom, statut]
+      search: [nom, race]
+      default:
+        sort: nom
+        order: asc
+    fields:
+      - name: nom
+        label: Nom
+        type: string
+        required: true
+      - name: statut
+        label: Statut
+        description: "« Adopté » retire le chien de la liste du site (sa fiche reste en ligne)."
+        type: select
+        required: true
+        default: disponible
+        options:
+          values: [disponible, réservé, adopté]
+      - name: photo
+        label: Photo principale
+        type: image
+        required: true
+        options:
+          path: src/images/chiens
+      - name: photos
+        label: Autres photos
+        type: image
+        options:
+          path: src/images/chiens
+          multiple: true
+          unique: true
+      - name: sexe
+        label: Sexe
+        type: select
+        required: true
+        options:
+          values: [Mâle, Femelle]
+      - name: race
+        label: Race
+        description: "Par exemple : Croisé labrador"
+        type: string
+        required: true
+      - name: naissance
+        label: Date de naissance (année-mois)
+        description: "Par exemple `2022-07` pour juillet 2022. L'âge est calculé automatiquement."
+        type: string
+        required: true
+        pattern:
+          regex: '^\d{4}-\d{2}$'
+          message: "Format attendu : AAAA-MM, par exemple 2022-07"
+      - name: taille
+        label: Taille
+        type: select
+        options:
+          placeholder: Non précisée
+          values: [Petite, Petite / moyenne, Moyenne, Moyenne / grande, Grande]
+      - name: identification
+        label: N° d'identification
+        type: string
+      - name: sante
+        label: Santé
+        description: "Par exemple : Identifié, vacciné, castré"
+        type: string
+      - name: enfants
+        label: Avec les enfants
+        type: select
+        default: Ne connaît pas
+        options:
+          values: [Oui, Non, À tester, Ne connaît pas]
+      - name: chiens
+        label: Avec les autres chiens
+        type: select
+        default: Ne connaît pas
+        options:
+          values: [Oui, Non, À tester, Ne connaît pas]
+      - name: chats
+        label: Avec les chats
+        type: select
+        default: Ne connaît pas
+        options:
+          values: [Oui, Non, À tester, Ne connaît pas]
+      - name: jardin
+        label: Jardin
+        type: select
+        options:
+          placeholder: Non précisé
+          values: [Préférable, Indispensable]
+      - name: categorie
+        label: Chien catégorisé (catégorie 2)
+        type: boolean
+        default: false
+      - name: body
+        label: Description (à la première personne)
+        type: rich-text
+        options:
+          media: false
+
+  # Chaque page de texte est un fichier fixe : on peut le modifier, pas le supprimer
+  # (le site en a besoin pour se construire).
+  - name: textes
+    label: Textes des pages
+    type: group
+    items:
+      - name: page-accueil
+        label: Accueil (« Le refuge »)
+        type: file
+        path: src/content/pages/accueil.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+      - name: page-adoption
+        label: Chiens à adopter (introduction)
+        type: file
+        path: src/content/pages/adoption.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+      - name: page-deroulement
+        label: Comment adopter
+        type: file
+        path: src/content/pages/deroulement.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: etapes
+            label: Étapes de l'adoption
+            description: "Une étape par ligne, dans l'ordre."
+            type: string
+            list: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+      - name: page-dons
+        label: Dons et parrainages
+        type: file
+        path: src/content/pages/dons.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+      - name: page-benevole
+        label: "Bénévolat : au refuge"
+        type: file
+        path: src/content/pages/benevole.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+      - name: page-famille-accueil
+        label: "Bénévolat : familles d'accueil"
+        type: file
+        path: src/content/pages/famille-accueil.md
+        operations: false
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: body
+            label: Texte
+            type: rich-text
+            options:
+              media: false
+
+  - name: infos
+    label: Informations du refuge
+    type: file
+    path: src/data/infos.json
+    operations: false
+    fields:
+      - name: telephone
+        label: Téléphone
+        description: "Au format 06 12 34 56 78."
+        type: string
+        required: true
+        pattern:
+          regex: '^0\d( ?\d{2}){4}$'
+          message: "Format attendu : 06 12 34 56 78"
+      - name: email
+        label: E-mail
+        type: string
+        required: true
+      - name: adresse_postale
+        label: Adresse postale
+        description: "Vide : le bloc « Courrier » n'apparaît pas."
+        type: text
+      - name: cle_formulaire
+        label: Clé Web3Forms du formulaire de contact
+        description: "Créée sur [web3forms.com](https://web3forms.com) avec l'adresse du refuge. Vide : le site affiche un lien e-mail à la place du formulaire."
+        type: string
+      - name: facebook
+        label: Lien de la page Facebook
+        type: string
+        required: true
+      - name: lien_dons
+        label: Lien HelloAsso pour les dons
+        description: "Vide : le bouton de don en ligne n'apparaît pas sur le site."
+        type: string
+      - name: rib
+        label: IBAN pour les virements
+        description: "Vide : seul le don par chèque est proposé."
+        type: string
+      - name: dons_materiels
+        label: Dons en nature acceptés
+        type: text
+      - name: abandon
+        label: Texte sur les abandons
+        type: text
+      - name: numero_association
+        label: N° de déclaration de l'association
+        type: string
+        required: true
