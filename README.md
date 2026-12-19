@@ -41,6 +41,6 @@ npm run build    # génère le site dans dist/
 - [x] Brancher Pages CMS (testé : modification, ajout avec photo, suppression)
 - [ ] Inviter les bénévoles dans Pages CMS
 - [x] Faire pointer refuge-saint-roch.com vers Cloudflare (serveurs de noms dans Wix), l'attacher au Worker et rediriger la racine vers www : fait le 20/12/2026
-- [ ] Annuler le forfait Wix (fin le 27/12/2026)
+- [x] Annuler le forfait Wix (fin le 27/12/2026) : annulé le 20/12/2026, le domaine reste payé chez Wix jusqu'au 16/11/2027
 - [ ] Transférer le domaine de Wix vers Cloudflare en janvier (payé chez Wix jusqu'au 16/11/2027)
 - [ ] Créer la clé Web3Forms pour le formulaire de contact
