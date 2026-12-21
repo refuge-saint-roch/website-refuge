@@ -8,15 +8,13 @@ photos:
   - /images/chiens/bookie/bookie-4.jpg
 cadrage: En bas
 sexe: Femelle
-race: Croisée staffie
-naissance: "2024-06"
-taille: ""
-identification: "250 269 101 157 053"
+race: Staffordshire bull terrier (croisée)
+naissance: 2024-06
+identification: 250 269 101 157 053
 sante: Identifiée, vaccinée, non stérilisée
 enfants: Oui
 chiens: À tester
 chats: À tester
-jardin: ""
 categorie: false
 ---
 Je suis une chienne noire et blanche, joueuse et affectueuse. J'ai toujours vécu avec des enfants et je les adore.
