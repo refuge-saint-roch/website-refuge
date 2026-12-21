@@ -10,7 +10,7 @@ const senior = estSenior(chien);
 <article class="carte" data-sexe={d.sexe} data-senior={senior ? 'oui' : 'non'} data-enfants={d.enfants}>
   <a class="carte__lien" href={`/chiens/${chien.id}`}>
     <div class="carte__photo">
-      <Photo src={d.photo} cadrage={d.cadrage} alt={`${d.nom}, ${d.race}`} width={320} widths={[320, 480, 640]} sizes="(max-width: 36rem) 46vw, (max-width: 72rem) 30vw, 290px" />
+      <Photo src={d.photo} cadrage={d.cadrage} alt={`${d.nom}, ${d.race}`} proportion={1} width={320} widths={[320, 480, 640]} sizes="(max-width: 36rem) 46vw, (max-width: 72rem) 30vw, 290px" />
       {d.statut === 'réservé' && <span class="bandeau">Réservé</span>}
     </div>
     <h3 class="carte__nom">{d.nom}</h3>

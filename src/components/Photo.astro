@@ -3,6 +3,8 @@
 // Le recadrage reste fait en CSS (object-fit). Pour les photos des chiens, la
 // zone gardée vient du champ « Cadrage » de la fiche, sinon du cadrage
 // automatique (src/lib/cadrage.ts).
+// Avec « proportion », la photo est en plus découpée à ce format au moment du build
+// (même cadrage) : on n'envoie plus au téléphone la partie que le CSS cacherait.
 import { Image } from 'astro:assets';
 import type { HTMLAttributes } from 'astro/types';
 import { trouverImage } from '../lib/images';
@@ -19,20 +21,32 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' |
   loading?: 'lazy' | 'eager';
   /** Cadrage choisi dans Pages CMS (« En haut »…) ; vide ou « Automatique » : calculé. */
   cadrage?: string;
+  /** Format de la case où la photo est affichée (largeur / hauteur), ex. 1 pour un carré. */
+  proportion?: number;
 }
 // Le reste des attributs (class, id, data-astro-cid-* des styles du parent…) va sur l'<img>.
-const { src, alt, width, widths, sizes, loading = 'lazy', cadrage, ...attributs } = Astro.props;
+const { src, alt, width, widths, sizes, loading = 'lazy', cadrage, proportion, ...attributs } = Astro.props;
 // Un style passé explicitement (object-position fixé à la main) reste prioritaire.
 const position = attributs.style ? undefined : await positionPhoto(src, cadrage);
 if (position) attributs.style = `object-position: ${position}`;
 const image = trouverImage(src);
-const largeurs = (widths ?? [width, width * 2]).filter((w) => !image || w <= image.width);
+// Largeur maximale sans agrandir la photo (une fois découpée au format demandé, s'il y en a un).
+const largeurMax = image ? (proportion ? Math.min(image.width, Math.floor(image.height * proportion)) : image.width) : Infinity;
+const demandees = widths ?? [width, width * 2];
+const largeurs = demandees.filter((w) => w <= largeurMax);
+// Photo plus petite que la plus grande taille demandée : on propose quand même sa taille maximale.
+if (demandees.some((w) => w > largeurMax) && Number.isFinite(largeurMax) && !largeurs.includes(largeurMax)) largeurs.push(largeurMax);
+const largeur = Math.min(width, largeurMax);
+const decoupe = image && proportion
+  ? { height: Math.round(largeur / proportion), fit: 'cover' as const, position: position ?? '50% 50%' }
+  : {};
 ---
 {image ? (
   <Image
     src={image}
     alt={alt}
-    width={Math.min(width, image.width)}
+    width={largeur}
+    {...decoupe}
     widths={largeurs.length ? largeurs : undefined}
     sizes={largeurs.length ? (sizes ?? `${width}px`) : undefined}
     loading={loading}

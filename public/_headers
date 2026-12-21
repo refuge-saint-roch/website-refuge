@@ -1,0 +1,8 @@
+# Fichiers dont le nom change à chaque modification (photos, CSS, JS générés par Astro) :
+# le navigateur peut les garder un an sans redemander.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Polices : si l'une change, lui donner un nouveau nom de fichier.
+/polices/*
+  Cache-Control: public, max-age=31536000, immutable

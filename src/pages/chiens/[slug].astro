@@ -26,9 +26,12 @@ const versions = await Promise.all(
     // Cadrage choisi dans Pages CMS pour la photo principale, automatique pour les autres.
     const position = (await positionPhoto(p, i === 0 ? d.cadrage : undefined)) ?? '';
     if (!image) return { grande: p, mini: p, position };
+    // Affichées en carré : on les découpe en carré au build, avec le même cadrage.
+    const cote = Math.min(1000, image.width, image.height);
+    const carre = { fit: 'cover' as const, position: position || '50% 50%' };
     const [grande, mini] = await Promise.all([
-      getImage({ src: image, width: Math.min(1000, image.width) }),
-      getImage({ src: image, width: 160 }),
+      getImage({ src: image, width: cote, height: cote, ...carre }),
+      getImage({ src: image, width: 160, height: 160, ...carre }),
     ]);
     return { grande: grande.src, mini: mini.src, position };
   }),

@@ -63,7 +63,13 @@ const titre =
         {mosaique.map((c, i) => (
           <li class={`mosaique__case mosaique__case--${i + 1}`}>
             <a href={`/chiens/${c.id}`}>
-              <Photo src={c.data.photo} cadrage={c.data.cadrage} alt="" width={400} widths={[300, 500, 800]} sizes="(max-width: 56rem) 60vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
+              {/* Grande case (4 colonnes × 3 rangs) presque carrée, petites cases (2 × 2) un peu plus hautes que larges.
+                  Découpées un peu plus hautes que leur format réel pour que le CSS garde de la marge sur tablette. */}
+              {i === 0 ? (
+                <Photo src={c.data.photo} cadrage={c.data.cadrage} alt="" proportion={1} width={400} widths={[300, 450, 600, 760]} sizes="(max-width: 56rem) 64vw, 380px" loading="eager" fetchpriority="high" />
+              ) : (
+                <Photo src={c.data.photo} cadrage={c.data.cadrage} alt="" proportion={0.8} width={200} widths={[150, 250, 400]} sizes="(max-width: 56rem) 33vw, 190px" />
+              )}
               <span>{c.data.nom}</span>
             </a>
           </li>

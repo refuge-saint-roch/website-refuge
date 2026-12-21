@@ -102,9 +102,9 @@ const identite = chemin === '/' && {
     <meta name="twitter:card" content="summary_large_image" />
     {identite && <script type="application/ld+json" set:html={JSON.stringify(identite)} />}
     <link rel="icon" href={icone.src} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet" />
+    <!-- Polices du texte et des titres demandées tout de suite (déclarées dans global.css). -->
+    <link rel="preload" href="/polices/atkinson-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/polices/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
