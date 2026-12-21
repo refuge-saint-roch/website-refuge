@@ -55,37 +55,50 @@ const chiens = await chiensALAdoption();
   </section>
 
   <section class="section">
-    <div class="conteneur autres">
-      <div>
-        <h2>{infos.rib ? 'Par chèque ou virement' : 'Par chèque'}</h2>
-        <p>Envoyez votre chèque à l'ordre de l'Association salucéenne Saint-Roch :</p>
-        <p class="adresse">{lignes(infos.adresse_postale).map((l) => <>{l}<br /></>)}</p>
+    <div class="conteneur">
+      <h2>{infos.rib ? 'Par chèque ou par virement' : 'Par chèque'}</h2>
+      <p class="chapo">Pour parrainer un chien, indiquez son nom au dos du chèque{infos.rib && ' ou dans le libellé du virement'}.</p>
+      <div class="moyens">
+        <article class="moyen">
+          <h3>Par chèque</h3>
+          <p class="moyen__info">À l'ordre de l'Association salucéenne Saint-Roch, à envoyer à :</p>
+          <p class="adresse">{lignes(infos.adresse_postale).map((l) => <>{l}<br /></>)}</p>
+        </article>
         {infos.rib && (
-          <div class="virement">
+          <article class="moyen">
             <h3>Par virement</h3>
-            <dl>
-              <dt>Titulaire</dt>
-              <dd>Association salucéenne Saint-Roch</dd>
-              <dt>IBAN</dt>
-              <dd>
-                <span class="iban">{ibanLisible(infos.rib)}</span>
-                <button type="button" class="copier" data-copie={ibanBrut(infos.rib)}>Copier l'IBAN</button>
-              </dd>
-              {infos.bic && <><dt>BIC</dt><dd>{infos.bic.toUpperCase()}</dd></>}
+            <dl class="coordonnees">
+              <div>
+                <dt>Titulaire</dt>
+                <dd>Association salucéenne Saint-Roch</dd>
+              </div>
+              <div>
+                <dt>IBAN</dt>
+                <dd class="iban">{ibanLisible(infos.rib).split(' ').map((g) => <span>{g}</span>)}</dd>
+              </div>
+              {infos.bic && (
+                <div>
+                  <dt>BIC</dt>
+                  <dd class="iban"><span>{infos.bic.toUpperCase()}</span></dd>
+                </div>
+              )}
             </dl>
-            <p>Pour parrainer un chien, indiquez son nom dans le libellé du virement.</p>
-          </div>
+            <button type="button" class="bouton bouton--contour copier" data-copie={ibanBrut(infos.rib)}>Copier l'IBAN</button>
+          </article>
         )}
       </div>
-      {infos.dons_materiels && (
-        <div>
-          <h2>Dons en nature</h2>
-          <p>Nous acceptons avec plaisir :</p>
-          <p>{infos.dons_materiels}</p>
-        </div>
-      )}
     </div>
   </section>
+
+  {infos.dons_materiels && (
+    <section class="section section--sauge">
+      <div class="conteneur nature">
+        <h2>Dons en nature</h2>
+        <p>Vous pouvez aussi déposer au refuge, sur rendez-vous :</p>
+        <p class="nature__liste">{infos.dons_materiels}</p>
+      </div>
+    </section>
+  )}
 </Base>
 
 <script>
@@ -138,26 +151,31 @@ const chiens = await chiensALAdoption();
   .parrains a:hover img { border-color: var(--pin); }
   .parrains .choisi img { border-color: var(--pin); box-shadow: 0 0 0 4px var(--balle); }
 
-  .autres { display: grid; gap: 2.5rem; }
-  @media (min-width: 48rem) { .autres { grid-template-columns: 1fr 1fr; } }
-  .adresse { font-weight: 700; }
-
-  .virement { margin-top: 2rem; }
-  .virement dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
-  .virement dt { font-weight: 700; }
-  .virement dd { margin: 0; }
-  .iban { display: block; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
-  .copier {
-    margin-top: 0.5rem;
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    border: 2px solid var(--pin);
-    background: transparent;
-    color: var(--pin);
-    cursor: pointer;
+  .chapo { color: var(--gris); max-width: var(--texte); }
+  .moyens { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+  @media (min-width: 48rem) { .moyens { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
+  .moyen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--blanc);
+    border: 2px solid var(--sauge);
+    border-radius: var(--rayon);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
   }
-  @media (hover: hover) { .copier:hover { background: var(--pin); color: var(--papier); } }
+  .moyen h3 { margin: 0 0 0.75rem; }
+  .moyen__info { color: var(--gris); margin: 0 0 0.75rem; }
+  .adresse { font-size: 1.15rem; font-weight: 700; color: var(--pin); margin: 0; }
+
+  /* Libellé au-dessus de la valeur : lisible même sur un écran étroit. */
+  .coordonnees { display: grid; gap: 0.9rem; margin: 0 0 1.5rem; width: 100%; }
+  .coordonnees dt { font-size: 0.85rem; color: var(--gris); }
+  .coordonnees dd { margin: 0.1rem 0 0; color: var(--pin); font-weight: 700; }
+  /* IBAN par groupes de 4 : un groupe n'est jamais coupé en fin de ligne. */
+  .iban { display: flex; flex-wrap: wrap; column-gap: 0.55ch; font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .iban span { white-space: nowrap; }
+  .copier { margin-top: auto; cursor: pointer; font: inherit; font-weight: 700; }
+
+  .nature p { max-width: var(--texte); }
+  .nature__liste { font-size: 1.05rem; }
 </style>
