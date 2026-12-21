@@ -6,6 +6,7 @@ photos:
   - /images/chiens/bookie/bookie-2.jpg
   - /images/chiens/bookie/bookie-3.jpg
   - /images/chiens/bookie/bookie-4.jpg
+  - /images/chiens/bookie/bookie-5.jpg
 cadrage: En bas
 sexe: Femelle
 race: Staffordshire bull terrier (croisée)
