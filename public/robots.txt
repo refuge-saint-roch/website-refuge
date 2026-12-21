@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.refuge-saint-roch.com/sitemap.xml

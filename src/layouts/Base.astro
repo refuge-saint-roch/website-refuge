@@ -5,12 +5,22 @@ import { telLien } from '../lib/chiens';
 import { majSite, dateFr } from '../lib/miseAJour';
 import { getImage } from 'astro:assets';
 import logo from '../images/refuge/logo.jpg';
+import jardin from '../images/refuge/jardin.jpg';
 
 interface Props {
   titre: string;
   description?: string;
+  /** Image montrée quand la page est partagée (Facebook, WhatsApp…). Par défaut : le jardin du refuge. */
+  partage?: { src: string; largeur: number; hauteur: number };
+  /** Page à ne pas faire apparaître dans Google (merci, 404, chien adopté…). */
+  noindex?: boolean;
 }
-const { titre, description = "Refuge pour chiens Saint-Roch à Saulx-les-Chartreux (91, Essonne) : chiens à l'adoption, dons, parrainages et bénévolat." } = Astro.props;
+const {
+  titre,
+  description = "Refuge pour chiens Saint-Roch à Saulx-les-Chartreux (91, Essonne) : chiens à l'adoption, dons, parrainages et bénévolat.",
+  partage,
+  noindex = false,
+} = Astro.props;
 
 const nav = [
   { href: '/adoption-chien', label: 'Chiens à adopter' },
@@ -20,12 +30,54 @@ const nav = [
   { href: '/nous-contacter', label: 'Contact' },
 ];
 const adresse = lignes(infos.adresse_postale);
-const [icone, logoPetit] = await Promise.all([
+const [icone, logoPetit, logoGoogle] = await Promise.all([
   getImage({ src: logo, width: 64, format: 'png' }),
   getImage({ src: logo, width: 96 }),
+  // Google demande un logo d'au moins 112 px pour la fiche d'identité ci-dessous.
+  getImage({ src: logo, width: 192, format: 'png' }),
 ]);
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 const titreComplet = chemin === '/' ? 'Refuge Saint-Roch, refuge pour chiens dans l\'Essonne (91)' : `${titre} | Refuge Saint-Roch (91)`;
+// Adresse officielle de la page, sans « / » final : c'est celle que sert Cloudflare
+// (les adresses en « / » y sont redirigées), donc celle que Google doit retenir.
+const adresseCanonique = new URL(chemin, Astro.site).href;
+
+// Aperçu lors d'un partage : par défaut le jardin du refuge, au format des réseaux sociaux (1,91:1).
+const largeurJardin = Math.min(1200, jardin.width, Math.floor(jardin.height * 1.91));
+const apercu = partage ?? await getImage({
+  src: jardin,
+  width: largeurJardin,
+  height: Math.round(largeurJardin / 1.91),
+  fit: 'cover',
+  format: 'jpg',
+}).then((i) => ({ src: i.src, largeur: Number(i.attributes.width), hauteur: Number(i.attributes.height) }));
+const imagePartage = new URL(apercu.src, Astro.site).href;
+
+// Fiche d'identité du refuge pour Google (recherche locale, panneau d'information).
+const [rue, cpVille = ''] = adresse;
+const [, codePostal = '', ville = ''] = cpVille.match(/^(\d{5})\s+(.+)$/) ?? [];
+const identite = chemin === '/' && {
+  '@context': 'https://schema.org',
+  '@type': 'AnimalShelter',
+  name: 'Refuge Saint-Roch',
+  alternateName: 'Association salucéenne Saint-Roch',
+  url: new URL('/', Astro.site).href,
+  logo: new URL(logoGoogle.src, Astro.site).href,
+  image: imagePartage,
+  description,
+  ...(infos.telephone && { telephone: `+33 ${infos.telephone.replace(/^0/, '')}` }),
+  ...(infos.email && { email: infos.email }),
+  ...(rue && {
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: rue,
+      ...(codePostal && { postalCode: codePostal, addressLocality: ville }),
+      addressRegion: 'Essonne',
+      addressCountry: 'FR',
+    },
+  }),
+  ...(infos.facebook && { sameAs: [infos.facebook] }),
+};
 ---
 <!doctype html>
 <html lang="fr">
@@ -36,7 +88,19 @@ const titreComplet = chemin === '/' ? 'Refuge Saint-Roch, refuge pour chiens dan
     <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={adresseCanonique} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Refuge Saint-Roch" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={chemin === '/' ? titreComplet : titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresseCanonique} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content={String(apercu.largeur)} />
+    <meta property="og:image:height" content={String(apercu.hauteur)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {identite && <script type="application/ld+json" set:html={JSON.stringify(identite)} />}
     <link rel="icon" href={icone.src} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

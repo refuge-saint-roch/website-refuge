@@ -7,6 +7,7 @@ import { positionPhoto } from '../../lib/cadrage';
 import { infos } from '../../lib/infos';
 import { age, moisAnnee, estSenior, telLien, minuscule } from '../../lib/chiens';
 import { majDe, dateFr } from '../../lib/miseAJour';
+import { taillePartage } from '../../lib/partage';
 
 export async function getStaticPaths() {
   const chiens = await getCollection('chiens');
@@ -32,6 +33,8 @@ const versions = await Promise.all(
     return { grande: grande.src, mini: mini.src, position };
   }),
 );
+const taille = taillePartage(d.photo);
+const partage = taille && { src: `/partage/${chien.id}.jpg`, ...taille };
 const elle = d.sexe === 'Femelle';
 const senior = estSenior(chien);
 
@@ -41,7 +44,7 @@ const entente = [
   { label: 'Chats', val: d.chats },
 ];
 ---
-<Base titre={`${d.nom}, ${minuscule(d.race)} à adopter`} description={`${d.nom}, ${d.sexe.toLowerCase()} ${minuscule(d.race)} de ${age(d.naissance)}, attend une famille au refuge Saint-Roch (Essonne, 91).`}>
+<Base titre={`${d.nom}, ${minuscule(d.race)} à adopter`} description={`${d.nom}, ${d.sexe.toLowerCase()} ${minuscule(d.race)} de ${age(d.naissance)}, attend une famille au refuge Saint-Roch (Essonne, 91).`} partage={partage} noindex={d.statut === 'adopté'}>
   <article class="section">
     <div class="conteneur">
       <p class="retour"><a href="/adoption-chien">Tous les chiens à adopter</a></p>
