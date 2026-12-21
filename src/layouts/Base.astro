@@ -156,6 +156,11 @@ const identite = chemin === '/' && {
       </div>
       {majSite && <p class="conteneur pied__maj">Site mis à jour le {dateFr(majSite)}</p>}
     </footer>
+    {/* Statistiques de visites (Cloudflare Web Analytics, compte de l'association) : sans cookie,
+        donc sans bandeau de consentement. Seulement sur le site en ligne, pas en local. */}
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc4c93d68ada4b37b6a2b403179ab22f"}'></script>
+    )}
   </body>
 </html>
 

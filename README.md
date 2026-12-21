@@ -23,6 +23,7 @@ npm run build    # génère le site dans dist/
 - Contenu : `src/content/` (chiens, pages) et `src/data/infos.json`
 - Schéma des données : `src/content.config.ts`
 - Configuration de l'interface d'édition : `.pages.yml`
+- Statistiques de visites : Cloudflare Web Analytics (script en bas de `src/layouts/Base.astro`, uniquement au build ; résultats dans le tableau de bord Cloudflare, Analytics & Logs > Web Analytics). Sans cookie, donc sans bandeau de consentement
 - Formulaire de contact : Web3Forms (clé dans `src/data/infos.json`, champ `cle_formulaire`)
 - Redirections des anciennes adresses Wix : `public/_redirects` ; page d'erreur : `src/pages/404.astro`
 - Référencement : balises canoniques (sans « / » final), aperçus de partage (Open Graph) et fiche d'identité du refuge pour Google (JSON-LD, accueil seulement) dans `src/layouts/Base.astro` ; plan du site `src/pages/sitemap.xml.ts` (pages utiles et chiens non adoptés), déclaré dans `public/robots.txt`. Les fiches de chiens adoptés et les pages merci / 404 sont en `noindex`. Image d'aperçu d'un chien : `/partage/<fiche>.jpg`, carré cadré comme les vignettes (`src/lib/partage.ts`)
