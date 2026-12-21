@@ -267,7 +267,11 @@ content:
         type: string
       - name: rib
         label: IBAN pour les virements
-        description: "Vide : seul le don par chèque est proposé."
+        description: "Par exemple FR76 3000 6000 0112 3456 7890 189 (avec ou sans espaces, le site les remet). Vide : seul le don par chèque est proposé."
+        type: string
+      - name: bic
+        label: BIC (code de la banque)
+        description: "Facultatif, utile pour les virements depuis l'étranger. Par exemple AGRIFRPP882."
         type: string
       - name: dons_materiels
         label: Dons en nature acceptés

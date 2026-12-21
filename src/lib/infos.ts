@@ -14,11 +14,17 @@ export const infos = z
     facebook: texte,
     lien_dons: texte,
     rib: texte,
+    bic: texte,
     dons_materiels: texte,
     abandon: texte,
     numero_association: texte,
   })
   .parse(brut);
+
+/** IBAN lisible : majuscules, par groupes de 4 (FR76 1234 …), quelle que soit la saisie. */
+export const ibanLisible = (s: string) => ibanBrut(s).replace(/(.{4})(?=.)/g, '$1 ');
+/** IBAN sans espaces, pour le copier-coller dans une appli bancaire. */
+export const ibanBrut = (s: string) => s.replace(/\s+/g, '').toUpperCase();
 
 /** Coupe un texte sur plusieurs lignes (adresse postale) en lignes non vides. */
 export const lignes = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean);

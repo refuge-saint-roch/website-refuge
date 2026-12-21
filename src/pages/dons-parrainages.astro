@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getEntry, render } from 'astro:content';
-import { infos, lignes } from '../lib/infos';
+import { infos, lignes, ibanLisible, ibanBrut } from '../lib/infos';
 import { chiensALAdoption } from '../lib/chiens';
 import Photo from '../components/Photo.astro';
 
@@ -60,7 +60,22 @@ const chiens = await chiensALAdoption();
         <h2>{infos.rib ? 'Par chèque ou virement' : 'Par chèque'}</h2>
         <p>Envoyez votre chèque à l'ordre de l'Association salucéenne Saint-Roch :</p>
         <p class="adresse">{lignes(infos.adresse_postale).map((l) => <>{l}<br /></>)}</p>
-        {infos.rib && <p>Coordonnées bancaires : <br /><strong>{infos.rib}</strong></p>}
+        {infos.rib && (
+          <div class="virement">
+            <h3>Par virement</h3>
+            <dl>
+              <dt>Titulaire</dt>
+              <dd>Association salucéenne Saint-Roch</dd>
+              <dt>IBAN</dt>
+              <dd>
+                <span class="iban">{ibanLisible(infos.rib)}</span>
+                <button type="button" class="copier" data-copie={ibanBrut(infos.rib)}>Copier l'IBAN</button>
+              </dd>
+              {infos.bic && <><dt>BIC</dt><dd>{infos.bic.toUpperCase()}</dd></>}
+            </dl>
+            <p>Pour parrainer un chien, indiquez son nom dans le libellé du virement.</p>
+          </div>
+        )}
       </div>
       {infos.dons_materiels && (
         <div>
@@ -74,6 +89,20 @@ const chiens = await chiensALAdoption();
 </Base>
 
 <script>
+  // Bouton « Copier l'IBAN » : copie sans espaces, prêt à coller dans l'appli de sa banque.
+  document.querySelectorAll<HTMLButtonElement>('.copier').forEach((b) => {
+    const texte = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copie!);
+        b.textContent = 'IBAN copié';
+      } catch {
+        b.textContent = 'Copie impossible';
+      }
+      setTimeout(() => (b.textContent = texte), 2500);
+    });
+  });
+
   const nom = new URLSearchParams(location.search).get('chien');
   if (nom) {
     const li = document.querySelector<HTMLElement>(`.parrains li[data-nom="${CSS.escape(nom)}"]`);
@@ -112,4 +141,23 @@ const chiens = await chiensALAdoption();
   .autres { display: grid; gap: 2.5rem; }
   @media (min-width: 48rem) { .autres { grid-template-columns: 1fr 1fr; } }
   .adresse { font-weight: 700; }
+
+  .virement { margin-top: 2rem; }
+  .virement dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
+  .virement dt { font-weight: 700; }
+  .virement dd { margin: 0; }
+  .iban { display: block; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .copier {
+    margin-top: 0.5rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--pin);
+    background: transparent;
+    color: var(--pin);
+    cursor: pointer;
+  }
+  @media (hover: hover) { .copier:hover { background: var(--pin); color: var(--papier); } }
 </style>
