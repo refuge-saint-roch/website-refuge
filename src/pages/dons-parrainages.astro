@@ -45,7 +45,7 @@ const chiens = await chiensALAdoption();
         {chiens.map((c) => (
           <li data-nom={c.data.nom}>
             <a href={`/chiens/${c.id}`}>
-              <Photo src={c.data.photo} alt="" width={80} widths={[80, 160]} sizes="80px" />
+              <Photo src={c.data.photo} cadrage={c.data.cadrage} alt="" width={80} widths={[80, 160]} sizes="80px" />
               <span>{c.data.nom}</span>
             </a>
           </li>

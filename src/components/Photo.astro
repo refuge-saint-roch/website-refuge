@@ -1,10 +1,12 @@
 ---
 // Affiche une photo du site en version optimisée (WebP, plusieurs tailles).
-// Le recadrage reste fait en CSS (object-fit), centré un peu vers le haut
-// pour garder la tête des chiens.
+// Le recadrage reste fait en CSS (object-fit). Pour les photos des chiens, la
+// zone gardée vient du champ « Cadrage » de la fiche, sinon du cadrage
+// automatique (src/lib/cadrage.ts).
 import { Image } from 'astro:assets';
 import type { HTMLAttributes } from 'astro/types';
 import { trouverImage } from '../lib/images';
+import { positionPhoto } from '../lib/cadrage';
 
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'loading'> {
   src: string;
@@ -15,9 +17,14 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' |
   widths?: number[];
   sizes?: string;
   loading?: 'lazy' | 'eager';
+  /** Cadrage choisi dans Pages CMS (« En haut »…) ; vide ou « Automatique » : calculé. */
+  cadrage?: string;
 }
 // Le reste des attributs (class, id, data-astro-cid-* des styles du parent…) va sur l'<img>.
-const { src, alt, width, widths, sizes, loading = 'lazy', ...attributs } = Astro.props;
+const { src, alt, width, widths, sizes, loading = 'lazy', cadrage, ...attributs } = Astro.props;
+// Un style passé explicitement (object-position fixé à la main) reste prioritaire.
+const position = attributs.style ? undefined : await positionPhoto(src, cadrage);
+if (position) attributs.style = `object-position: ${position}`;
 const image = trouverImage(src);
 const largeurs = (widths ?? [width, width * 2]).filter((w) => !image || w <= image.width);
 ---

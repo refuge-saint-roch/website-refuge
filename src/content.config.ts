@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { CADRAGES } from './lib/cadrage';
 
 // Pages CMS peut écrire un champ vide, null ou l'omettre : on ramène tout à ''.
 // Un numéro tapé sans espaces (ex. identification 250269811270817) arrive comme un nombre :
@@ -26,6 +27,7 @@ const chiens = defineCollection({
     categorie: z.boolean().default(false),
     photo: z.string(),
     photos: z.preprocess((v) => v ?? [], z.array(z.string())),
+    cadrage: z.preprocess((v) => v || 'Automatique', z.enum(CADRAGES)),
   }),
 });
 

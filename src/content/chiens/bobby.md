@@ -1,10 +1,10 @@
 ---
 nom: Bobby
 statut: disponible
-photo: /images/chiens/bobby/bobby-1.png
+photo: /images/chiens/bobby/bobby-1.jpg
 photos:
-  - /images/chiens/bobby/bobby-2.png
-  - /images/chiens/bobby/bobby-3.png
+  - /images/chiens/bobby/bobby-2.jpg
+  - /images/chiens/bobby/bobby-3.jpg
 sexe: Mâle
 race: Croisé York
 naissance: 2026-04

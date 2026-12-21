@@ -19,6 +19,7 @@ const aides = [
     action: 'Faire un don ou parrainer',
     lien: '/dons-parrainages',
     image: chienParrainage?.data.photo,
+    cadragePhoto: chienParrainage?.data.cadrage,
   },
   {
     titre: 'Promener les chiens',
@@ -62,7 +63,7 @@ const titre =
         {mosaique.map((c, i) => (
           <li class={`mosaique__case mosaique__case--${i + 1}`}>
             <a href={`/chiens/${c.id}`}>
-              <Photo src={c.data.photo} alt="" width={400} widths={[300, 500, 800]} sizes="(max-width: 56rem) 60vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
+              <Photo src={c.data.photo} cadrage={c.data.cadrage} alt="" width={400} widths={[300, 500, 800]} sizes="(max-width: 56rem) 60vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
               <span>{c.data.nom}</span>
             </a>
           </li>
@@ -91,7 +92,7 @@ const titre =
       <ul class="aider__grille">
         {aides.map((a) => (
           <li class="aide">
-            {a.image && <Photo class="aide__image" style={a.cadrage && `object-position: ${a.cadrage}`} src={a.image} alt="" width={380} widths={[380, 600]} sizes="(max-width: 48rem) 100vw, 360px" />}
+            {a.image && <Photo class="aide__image" style={a.cadrage && `object-position: ${a.cadrage}`} cadrage={a.cadragePhoto} src={a.image} alt="" width={380} widths={[380, 600]} sizes="(max-width: 48rem) 100vw, 360px" />}
             <div class="aide__texte">
               <h3><a href={a.lien}>{a.titre}</a></h3>
               <p>{a.texte}</p>

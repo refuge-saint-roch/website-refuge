@@ -58,6 +58,13 @@ content:
           path: src/images/chiens
           multiple: true
           unique: true
+      - name: cadrage
+        label: Cadrage de la photo principale
+        description: "Partie de la photo gardée dans les vignettes carrées. Automatique : le site cherche le chien tout seul. Sinon, choisir où se trouve le chien sur la photo."
+        type: select
+        default: Automatique
+        options:
+          values: [Automatique, Au centre, En haut, En bas, À gauche, À droite, En haut à gauche, En haut à droite, En bas à gauche, En bas à droite]
       - name: sexe
         label: Sexe
         type: select

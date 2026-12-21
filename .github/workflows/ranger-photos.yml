@@ -1,6 +1,8 @@
-# Après chaque modification d'une fiche de chien (par exemple depuis Pages CMS),
-# range ses photos dans src/images/chiens/<nom-du-chien>/ pour que la
-# bibliothèque « Photos » reste lisible. Voir scripts/ranger-photos.mjs.
+# Après chaque modification d'une fiche de chien (par exemple depuis Pages CMS) :
+# - range ses photos dans src/images/chiens/<nom-du-chien>/ pour que la
+#   bibliothèque « Photos » reste lisible (scripts/ranger-photos.mjs) ;
+# - prépare les nouvelles photos : bandes noires des captures d'écran coupées,
+#   PNG convertis en JPEG, très grandes images réduites (scripts/preparer-photos.mjs).
 name: Rangement des photos
 
 on:
@@ -24,8 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Installer les outils (traitement d'image)
+        run: npm ci --no-audit --no-fund
       - name: Ranger les photos par chien
         run: node scripts/ranger-photos.mjs
+      - name: Préparer les nouvelles photos
+        run: node scripts/preparer-photos.mjs
       - name: Enregistrer le rangement
         run: |
           git add -A src/content/chiens src/images/chiens

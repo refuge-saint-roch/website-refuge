@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { trouverImage } from '../../lib/images';
+import { positionPhoto } from '../../lib/cadrage';
 import { infos } from '../../lib/infos';
 import { age, moisAnnee, estSenior, telLien, minuscule } from '../../lib/chiens';
 import { majDe, dateFr } from '../../lib/miseAJour';
@@ -19,14 +20,16 @@ const { Content } = await render(chien);
 const photos = [d.photo, ...d.photos];
 // La grande photo change au clic sur une miniature : on prépare les deux tailles.
 const versions = await Promise.all(
-  photos.map(async (p) => {
+  photos.map(async (p, i) => {
     const image = trouverImage(p);
-    if (!image) return { grande: p, mini: p };
+    // Cadrage choisi dans Pages CMS pour la photo principale, automatique pour les autres.
+    const position = (await positionPhoto(p, i === 0 ? d.cadrage : undefined)) ?? '';
+    if (!image) return { grande: p, mini: p, position };
     const [grande, mini] = await Promise.all([
       getImage({ src: image, width: Math.min(1000, image.width) }),
       getImage({ src: image, width: 160 }),
     ]);
-    return { grande: grande.src, mini: mini.src };
+    return { grande: grande.src, mini: mini.src, position };
   }),
 );
 const elle = d.sexe === 'Femelle';
@@ -45,13 +48,13 @@ const entente = [
 
       <div class="fiche">
         <div class="galerie">
-          <img class="galerie__principale" id="principale" src={versions[0].grande} alt={d.nom} width="900" height="900" />
+          <img class="galerie__principale" id="principale" style={versions[0].position && `object-position: ${versions[0].position}`} src={versions[0].grande} alt={d.nom} width="900" height="900" />
           {photos.length > 1 && (
             <ul class="galerie__miniatures">
               {versions.map((v, i) => (
                 <li>
-                  <button type="button" data-src={v.grande} aria-label={`Voir la photo ${i + 1} de ${d.nom}`} aria-pressed={i === 0 ? 'true' : 'false'}>
-                    <img src={v.mini} alt="" width="160" height="160" loading="lazy" />
+                  <button type="button" data-src={v.grande} data-position={v.position} aria-label={`Voir la photo ${i + 1} de ${d.nom}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                    <img src={v.mini} style={v.position && `object-position: ${v.position}`} alt="" width="160" height="160" loading="lazy" />
                   </button>
                 </li>
               ))}
@@ -112,7 +115,10 @@ const entente = [
   const boutons = document.querySelectorAll<HTMLButtonElement>('.galerie__miniatures button');
   boutons.forEach((b) =>
     b.addEventListener('click', () => {
-      if (principale) principale.src = b.dataset.src!;
+      if (principale) {
+        principale.src = b.dataset.src!;
+        principale.style.objectPosition = b.dataset.position ?? '';
+      }
       boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }),
   );
