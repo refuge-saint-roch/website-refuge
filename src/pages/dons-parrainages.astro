@@ -56,7 +56,7 @@ const chiens = await chiensALAdoption();
 
   <section class="section">
     <div class="conteneur">
-      <h2>{infos.rib ? 'Par chèque ou par virement' : 'Par chèque'}</h2>
+      <h2>Autres façons de donner</h2>
       <p class="chapo">Pour parrainer un chien, indiquez son nom au dos du chèque{infos.rib && ' ou dans le libellé du virement'}.</p>
       <div class="moyens">
         <article class="moyen">
@@ -86,19 +86,16 @@ const chiens = await chiensALAdoption();
             <button type="button" class="bouton bouton--contour copier" data-copie={ibanBrut(infos.rib)}>Copier l'IBAN</button>
           </article>
         )}
+        {infos.dons_materiels && (
+          <article class="moyen moyen--nature">
+            <h3>Dons en nature</h3>
+            <p class="moyen__info">À déposer au refuge, sur rendez-vous :</p>
+            <p class="nature">{infos.dons_materiels}</p>
+          </article>
+        )}
       </div>
     </div>
   </section>
-
-  {infos.dons_materiels && (
-    <section class="section section--sauge">
-      <div class="conteneur nature">
-        <h2>Dons en nature</h2>
-        <p>Vous pouvez aussi déposer au refuge, sur rendez-vous :</p>
-        <p class="nature__liste">{infos.dons_materiels}</p>
-      </div>
-    </section>
-  )}
 </Base>
 
 <script>
@@ -151,9 +148,18 @@ const chiens = await chiensALAdoption();
   .parrains a:hover img { border-color: var(--pin); }
   .parrains .choisi img { border-color: var(--pin); box-shadow: 0 0 0 4px var(--balle); }
 
-  .chapo { color: var(--gris); max-width: var(--texte); }
-  .moyens { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
-  @media (min-width: 48rem) { .moyens { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
+  .chapo { color: var(--gris); max-width: var(--texte); margin-bottom: 0; }
+  .moyens { display: grid; gap: 1rem; margin-top: 1.25rem; }
+  /* Tablette : chèque et virement côte à côte, dons en nature en dessous sur toute la largeur. */
+  @media (min-width: 40rem) {
+    .moyens { grid-template-columns: 1fr 1fr; }
+    .moyen--nature:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  /* Grand écran : les trois sur une ligne. */
+  @media (min-width: 64rem) {
+    .moyens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .moyen--nature:nth-child(odd) { grid-column: auto; }
+  }
   .moyen {
     display: flex;
     flex-direction: column;
@@ -161,21 +167,21 @@ const chiens = await chiensALAdoption();
     background: var(--blanc);
     border: 2px solid var(--sauge);
     border-radius: var(--rayon);
-    padding: clamp(1.25rem, 3vw, 1.75rem);
+    padding: 1rem 1.25rem 1.25rem;
+    font-size: 0.95rem;
   }
-  .moyen h3 { margin: 0 0 0.75rem; }
-  .moyen__info { color: var(--gris); margin: 0 0 0.75rem; }
-  .adresse { font-size: 1.15rem; font-weight: 700; color: var(--pin); margin: 0; }
+  .moyen h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+  .moyen p { margin: 0 0 0.5rem; }
+  .moyen__info { color: var(--gris); }
+  .adresse { font-weight: 700; color: var(--pin); }
+  .nature { margin-bottom: 0 !important; }
 
   /* Libellé au-dessus de la valeur : lisible même sur un écran étroit. */
-  .coordonnees { display: grid; gap: 0.9rem; margin: 0 0 1.5rem; width: 100%; }
-  .coordonnees dt { font-size: 0.85rem; color: var(--gris); }
-  .coordonnees dd { margin: 0.1rem 0 0; color: var(--pin); font-weight: 700; }
+  .coordonnees { display: grid; gap: 0.5rem; margin: 0 0 1rem; width: 100%; }
+  .coordonnees dt { font-size: 0.8rem; color: var(--gris); }
+  .coordonnees dd { margin: 0; color: var(--pin); font-weight: 700; }
   /* IBAN par groupes de 4 : un groupe n'est jamais coupé en fin de ligne. */
-  .iban { display: flex; flex-wrap: wrap; column-gap: 0.55ch; font-size: 1.15rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .iban { display: flex; flex-wrap: wrap; column-gap: 0.5ch; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
   .iban span { white-space: nowrap; }
-  .copier { margin-top: auto; cursor: pointer; font: inherit; font-weight: 700; }
-
-  .nature p { max-width: var(--texte); }
-  .nature__liste { font-size: 1.05rem; }
+  .copier { margin-top: auto; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 700; padding: 0.45rem 1rem; }
 </style>
