@@ -2,6 +2,9 @@
 nom: Dahlia
 statut: disponible
 photo: /images/chiens/dahlia/dahlia-1.jpg
+photos:
+  - /images/chiens/dahlia/dahlia-2.jpg
+  - /images/chiens/dahlia/dahlia-1.jpg
 sexe: Femelle
 race: Pomsky
 naissance: 2026-04
