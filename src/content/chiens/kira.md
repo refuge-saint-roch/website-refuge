@@ -1,11 +1,11 @@
 ---
 nom: Kira
 statut: disponible
-photo: /images/chiens/kira-1.jpeg
+photo: /images/chiens/kira/kira-1.jpeg
 photos:
-  - /images/chiens/kira-2.jpeg
-  - /images/chiens/kira-3.jpeg
-  - /images/chiens/kira-4.jpeg
+  - /images/chiens/kira/kira-2.jpeg
+  - /images/chiens/kira/kira-3.jpeg
+  - /images/chiens/kira/kira-4.jpeg
 cadrage: Automatique
 sexe: Femelle
 race: Akita Inu
