@@ -1,9 +1,9 @@
 ---
 nom: Mira
 statut: disponible
-photo: /images/chiens/mira-1.png
+photo: /images/chiens/mira/mira-1.jpg
 photos:
-  - /images/chiens/mira-2.png
+  - /images/chiens/mira/mira-2.jpg
 cadrage: Automatique
 sexe: Femelle
 race: Staff
