@@ -1,7 +1,7 @@
 ---
 nom: Ottawa
 statut: disponible
-photo: /images/chiens/ottawa-1.jpg
+photo: /images/chiens/ottawa/ottawa-1.jpg
 cadrage: Automatique
 sexe: Mâle
 race: Malinois
