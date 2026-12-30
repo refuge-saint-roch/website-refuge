@@ -1,6 +1,6 @@
 ---
 nom: Kira
-statut: disponible
+statut: adopté
 photo: /images/chiens/kira/kira-1.jpeg
 photos:
   - /images/chiens/kira/kira-2.jpeg
