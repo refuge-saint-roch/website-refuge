@@ -1,10 +1,10 @@
 ---
 nom: Rio
 statut: disponible
-photo: /images/chiens/rio-1.jpg
+photo: /images/chiens/rio/rio-1.jpg
 photos:
-  - /images/chiens/rio-2.jpg
-  - /images/chiens/rio-3.jpg
+  - /images/chiens/rio/rio-2.jpg
+  - /images/chiens/rio/rio-3.jpg
 cadrage: Automatique
 sexe: Mâle
 race: Croisé terrier - boxer
