@@ -14,17 +14,10 @@ const { Content } = await render(page!);
 <Base titre="Chiens à l'adoption" description="Les chiens du refuge Saint-Roch (Essonne, 91) qui attendent une famille. Adoption sur rendez-vous.">
   <section class="section">
     <div class="conteneur">
-      <div class="intro">
-        <div class="prose">
-          <h1>{page!.data.titre}</h1>
-          <Content />
-          {majListe && <p class="maj">Liste mise à jour le {dateFr(majListe)}</p>}
-        </div>
-        <aside class="rdv">
-          <p>Les visites se font uniquement sur rendez-vous.</p>
-          <a class="bouton bouton--balle" href="/nous-contacter">Prendre rendez-vous</a>
-          <a href="/nos-conseils">Les étapes de l'adoption</a>
-        </aside>
+      <div class="intro prose">
+        <h1>{page!.data.titre}</h1>
+        <Content />
+        {majListe && <p class="maj">Liste mise à jour le {dateFr(majListe)}</p>}
       </div>
 
       <div class="filtres" role="group" aria-label="Filtrer les chiens">
@@ -68,17 +61,7 @@ const { Content } = await render(page!);
 
 <style>
   .maj { font-size: 0.95rem; color: var(--gris); margin: 0; }
-  .intro { display: grid; gap: 2rem; margin-bottom: 2.5rem; }
-  @media (min-width: 56rem) { .intro { grid-template-columns: 1fr 18rem; align-items: end; } }
-  .rdv {
-    background: var(--sauge);
-    border-radius: var(--rayon);
-    padding: 1.5rem;
-    display: grid;
-    gap: 0.9rem;
-    justify-items: start;
-  }
-  .rdv p { margin: 0; font-weight: 700; color: var(--pin); }
+  .intro { margin-bottom: 2.5rem; }
 
   .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
   .filtres button {
