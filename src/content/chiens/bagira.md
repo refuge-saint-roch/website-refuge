@@ -1,10 +1,10 @@
 ---
 nom: Bagira
 statut: disponible
-photo: /images/chiens/bagira-1.jpg
+photo: /images/chiens/bagira/bagira-1.jpg
 photos:
-  - /images/chiens/bagira-2.jpg
-  - /images/chiens/bagira-3.jpg
+  - /images/chiens/bagira/bagira-2.jpg
+  - /images/chiens/bagira/bagira-3.jpg
 cadrage: Automatique
 sexe: Femelle
 race: Croisée Rottweiler
