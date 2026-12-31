@@ -19,7 +19,7 @@ chats: Oui
 jardin: Préférable
 categorie: false
 ---
-Bagira est une belle et jeune croisée Rottweiler noire et feu de 30 kg.  
-Elle est très gentille, intelligente et joueuse, sans aucune agressivité. Elle s'entend très bien avec les enfants et vit avec nos trois chats. Elle a aussi des bases d'obéissance ainsi que d'éducation mais elle reste un gros bébé avec du travail à continuer.
+Bagira est une belle et jeune croisée Rottweiler noire et feu de 30kg. Elle est très gentille, intelligente et joueuse, sans aucune agressivité.   
+Elle s'entend très bien avec les enfants et vit avec nos trois chats. Elle a aussi des bases d'obéissance ainsi que d'éducation mais elle reste un gros bébé avec du travail à continuer.
 
 Cause abandon : sans raison
