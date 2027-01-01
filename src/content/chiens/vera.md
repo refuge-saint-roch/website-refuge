@@ -1,10 +1,10 @@
 ---
 nom: Vera
 statut: disponible
-photo: /images/chiens/vera-1.jpeg
+photo: /images/chiens/vera/vera-1.jpeg
 photos:
-  - /images/chiens/vera-2.jpeg
-  - /images/chiens/vera-3.jpeg
+  - /images/chiens/vera/vera-2.jpeg
+  - /images/chiens/vera/vera-3.jpeg
 cadrage: Au centre
 sexe: Femelle
 race: Bull terrier
