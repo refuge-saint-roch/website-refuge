@@ -7,7 +7,7 @@ photos:
   - /images/chiens/vera/vera-3.jpeg
 cadrage: Au centre
 sexe: Femelle
-race: Bull terrier
+race: Staffordshire Bull Terrier
 naissance: 2024-11
 taille: Petite / moyenne
 identification: 250 269 590 302 550
